@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Lora } from "next/font/google";
 import "./globals.css";
+import { Suspense } from "react";
 import FooterPage from "@/components/FooterPage";
 import NavbarPage from "@/components/NavbarPage";
 
@@ -27,10 +28,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${jakarta.variable} ${lora.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans text-[#0F172A]">
-        <NavbarPage />
-        <main className="flex-1">{children}</main>
-        <FooterPage />
+      <body>
+        <Suspense fallback={<div className="h-16 border-b border-slate-200 bg-white" />}>
+          <NavbarPage />
+        </Suspense>
+        <main>{children}</main>
+        <FooterPage></FooterPage>
       </body>
     </html>
   );

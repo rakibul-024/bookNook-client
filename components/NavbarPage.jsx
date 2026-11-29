@@ -28,7 +28,7 @@ const PUBLIC_LINKS = [
 ];
 
 const PRIVATE_LINKS = [
-  { name: "Add Book", href: "/Add-Book" },
+  { name: "Add Book", href: "/add-book" },
   { name: "My Books", href: "/my-books" },
   { name: "My Borrows", href: "/my-borrows" },
 ];
