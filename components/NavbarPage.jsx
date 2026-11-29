@@ -28,7 +28,7 @@ const PUBLIC_LINKS = [
 ];
 
 const PRIVATE_LINKS = [
-  { name: "Add Book", href: "/add-book" },
+  { name: "Add Book", href: "/Add-Book" },
   { name: "My Books", href: "/my-books" },
   { name: "My Borrows", href: "/my-borrows" },
 ];
@@ -36,8 +36,14 @@ const PRIVATE_LINKS = [
 export default function Navbar({ user = null, onLogout = undefined }) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // TODO: Uncomment the lines below and remove the temporary line once auth is ready
+  // const isLoggedIn = Boolean(user);
+  // const links = isLoggedIn ? [...PUBLIC_LINKS, ...PRIVATE_LINKS] : PUBLIC_LINKS;
+
   const isLoggedIn = Boolean(user);
-  const links = isLoggedIn ? [...PUBLIC_LINKS, ...PRIVATE_LINKS] : PUBLIC_LINKS;
+  const links = [...PUBLIC_LINKS, ...PRIVATE_LINKS];
+
   const initials =
     user?.name
       ?.trim()
@@ -72,7 +78,7 @@ export default function Navbar({ user = null, onLogout = undefined }) {
     });
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 text-slate-900">
+   <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 text-slate-900 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex shrink-0 items-center gap-2.5">
           <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#047857] text-white">
