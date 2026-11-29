@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import FeaturedBooks from "../components/FeaturedBooks";
+import BannerPage from "../components/BannerPage";
 
 async function FeaturedBooksSection() {
   let books = [];
@@ -27,6 +28,7 @@ export default function Home() {
           </div>
         }
       >
+        <BannerPage></BannerPage>
         <FeaturedBooksSection />
       </Suspense>
     </main>
