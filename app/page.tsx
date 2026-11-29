@@ -1,3 +1,34 @@
+import React, { Suspense } from "react";
+import FeaturedBooks from "../components/FeaturedBooks";
+
+async function FeaturedBooksSection() {
+  let books = [];
+
+  try {
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+    const res = await fetch(`${apiUrl}/books`, { cache: "no-store" });
+    if (res.ok) {
+      books = await res.json();
+    }
+  } catch (error) {
+    console.error("Failed to fetch books:", error);
+  }
+
+  return <FeaturedBooks books={books} />;
+}
+
 export default function Home() {
-  return <div />;
+  return (
+    <main>
+      <Suspense
+        fallback={
+          <div className="py-16 text-center text-sm text-slate-400">
+            Loading featured books...
+          </div>
+        }
+      >
+        <FeaturedBooksSection />
+      </Suspense>
+    </main>
+  );
 }
