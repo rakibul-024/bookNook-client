@@ -4,7 +4,7 @@ import { BookOpen, Globe } from "lucide-react";
 
 const FooterPage = () => {
   return (
-    <footer className="w-full bg-[#0F2A22] text-slate-300">
+    <footer className=" w-full bg-[#0F2A22] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
        
        

@@ -50,7 +50,7 @@ export default function FeaturedBooks({ books = [] }) {
     slideState.count > 0 ? (slideState.current / slideState.count) * 100 : 0;
 
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-white py-16 sm:py-20 ">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">

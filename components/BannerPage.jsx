@@ -52,7 +52,7 @@ const BannerPage = () => {
   const slide = SLIDES[currentSlide];
 
   return (
-    <section className="w-full bg-[#132a20] text-white overflow-hidden">
+    <section className=" w-full bg-[#132a20] text-white overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-10 md:py-12 lg:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Content Column */}

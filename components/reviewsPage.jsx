@@ -70,7 +70,7 @@ const Reviews = () => {
   };
 
   return (
-    <section className="w-full bg-[#f3f4f4] py-16 md:py-24 overflow-hidden">
+    <section className=" w-full bg-[#f3f4f4] py-16 md:py-24 overflow-hidden">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Header Row with Title & Carousel Navigation Arrows */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">

@@ -3,7 +3,7 @@ import FeaturedBooks from "../components/FeaturedBooks";
 import BannerPage from "../components/BannerPage";
 import NewsletterScetion from "../components/NewsletterSection";
 import ReviewsPage from "../components/reviewsPage";
-
+import WhyChooseSection from "../components/WhyChooseSection";
 
 
 async function FeaturedBooksSection() {
@@ -34,7 +34,7 @@ export default function Home() {
       >
         <BannerPage></BannerPage>
         <FeaturedBooksSection />
-        
+        <WhyChooseSection></WhyChooseSection>
         <ReviewsPage></ReviewsPage>
         <NewsletterScetion></NewsletterScetion>
       </Suspense>
