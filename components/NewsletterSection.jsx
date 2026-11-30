@@ -15,10 +15,9 @@ const NewsletterSection = () => {
   };
 
   return (
-    <section className="w-full bg-[#f8f5ec] border-t border-[#ebe5d5]">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-14 md:py-20">
+    <section className="w-full bg-white border-t border-[#e5e7e7]">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 py-16 md:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          
           {/* Left Content Column */}
           <div className="lg:col-span-6 flex flex-col items-start">
             <span className="text-[11px] font-bold tracking-[0.15em] uppercase text-[#067655] mb-3">
@@ -57,11 +56,11 @@ const NewsletterSection = () => {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email address"
-                  className="flex-1 h-12 px-4 rounded-lg bg-white border border-[#d6d9d7] text-sm text-[#12261d] placeholder:text-[#7a8680] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
+                  className="flex-1 h-12 px-4 rounded-lg bg-[#f8f9f9] border border-[#d6deda] text-sm text-[#12261d] placeholder:text-[#7a8680] focus:outline-none focus:bg-white focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
                 />
                 <button
                   type="submit"
-                  className="h-12 px-8 rounded-lg bg-[#067655] hover:bg-[#056045] text-white font-medium text-sm transition-colors duration-200 shrink-0 cursor-pointer"
+                  className="h-12 px-8 rounded-lg bg-[#067655] hover:bg-[#056045] text-white font-medium text-sm transition-colors duration-200 shrink-0 cursor-pointer shadow-xs"
                 >
                   Subscribe
                 </button>
@@ -72,7 +71,7 @@ const NewsletterSection = () => {
               By subscribing, you agree to our{" "}
               <Link
                 href="/privacy-policy"
-                className="hover:underline text-[#5c6b64]"
+                className="underline hover:text-[#12261d]"
               >
                 Privacy Policy
               </Link>
@@ -81,7 +80,6 @@ const NewsletterSection = () => {
               No spam. Unsubscribe whenever you like.
             </p>
           </div>
-
         </div>
       </div>
     </section>

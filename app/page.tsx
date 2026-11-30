@@ -2,6 +2,8 @@ import React, { Suspense } from "react";
 import FeaturedBooks from "../components/FeaturedBooks";
 import BannerPage from "../components/BannerPage";
 import NewsletterScetion from "../components/NewsletterSection";
+import ReviewsPage from "../components/reviewsPage";
+
 
 
 async function FeaturedBooksSection() {
@@ -32,6 +34,8 @@ export default function Home() {
       >
         <BannerPage></BannerPage>
         <FeaturedBooksSection />
+        
+        <ReviewsPage></ReviewsPage>
         <NewsletterScetion></NewsletterScetion>
       </Suspense>
     </main>
