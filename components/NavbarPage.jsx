@@ -2,13 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { BookOpen, ChevronDown, LogOut, Menu, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { authClient } from "@/lib/auth-client";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -33,16 +35,35 @@ const PRIVATE_LINKS = [
   { name: "My Borrows", href: "/my-borrows" },
 ];
 
-export default function Navbar({ user = null, onLogout = undefined }) {
+export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user ?? null;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // TODO: Uncomment the lines below and remove the temporary line once auth is ready
-  // const isLoggedIn = Boolean(user);
-  // const links = isLoggedIn ? [...PUBLIC_LINKS, ...PRIVATE_LINKS] : PUBLIC_LINKS;
-
+  const [logoutError, setLogoutError] = useState("");
   const isLoggedIn = Boolean(user);
-  const links = [...PUBLIC_LINKS, ...PRIVATE_LINKS];
+  const links = isLoggedIn ? [...PUBLIC_LINKS, ...PRIVATE_LINKS] : PUBLIC_LINKS;
+
+  const handleLogout = async () => {
+    setLogoutError("");
+
+    try {
+      const { error } = await authClient.signOut();
+      if (error) {
+        setLogoutError(error.message || "Unable to log out. Please try again.");
+        return;
+      }
+
+      router.refresh();
+    } catch (error) {
+      setLogoutError(
+        error instanceof Error
+          ? error.message
+          : "Unable to log out. Please try again.",
+      );
+    }
+  };
 
   const initials =
     user?.name
@@ -92,7 +113,7 @@ export default function Navbar({ user = null, onLogout = undefined }) {
         <nav className="hidden items-center gap-7 md:flex">{renderLinks()}</nav>
 
         <div className="flex items-center gap-2">
-          {user ? (
+          {isPending ? null : user ? (
             <DropdownMenu>
               <DropdownMenuTrigger
                 render={
@@ -118,24 +139,26 @@ export default function Navbar({ user = null, onLogout = undefined }) {
                 align="end"
                 className="w-52 border-slate-200 bg-white text-slate-800"
               >
-                <DropdownMenuLabel className="font-medium text-[#0F172A]">
-                  {user.name}
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-slate-200" />
-                <DropdownMenuItem
-                  render={<Link href="/profile" />}
-                  className="cursor-pointer focus:bg-emerald-50 focus:text-[#047857]"
-                >
-                  <User className="h-4 w-4 text-[#047857]" />
-                  My Profile
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={onLogout}
-                  className="cursor-pointer text-rose-600 focus:bg-rose-50 focus:text-rose-700"
-                >
-                  <LogOut className="h-4 w-4" />
-                  Logout
-                </DropdownMenuItem>
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel className="font-medium text-[#0F172A]">
+                    {user.name}
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator className="bg-slate-200" />
+                  <DropdownMenuItem
+                    render={<Link href="/profile" />}
+                    className="cursor-pointer focus:bg-emerald-50 focus:text-[#047857]"
+                  >
+                    <User className="h-4 w-4 text-[#047857]" />
+                    My Profile
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={handleLogout}
+                    className="cursor-pointer text-rose-600 focus:bg-rose-50 focus:text-rose-700"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Logout
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
@@ -184,7 +207,7 @@ export default function Navbar({ user = null, onLogout = undefined }) {
 
                 <nav className="mt-5 flex flex-col gap-1.5">{renderLinks(true)}</nav>
 
-                {!isLoggedIn ? (
+                {!isPending && !isLoggedIn ? (
                   <div className="mt-auto flex flex-col gap-2.5 border-t border-slate-200 pt-5">
                     <p className="mb-1 text-xs text-slate-500">
                       Sign in to borrow books or manage your library.
@@ -204,7 +227,7 @@ export default function Navbar({ user = null, onLogout = undefined }) {
                       Register
                     </Link>
                   </div>
-                ) : (
+                ) : !isPending ? (
                   <div className="mt-auto border-t border-slate-200 pt-4">
                     <div className="mb-3 flex items-center gap-3 px-2">
                       <Avatar className="h-9 w-9 ring-1 ring-[#047857]/30">
@@ -232,7 +255,7 @@ export default function Navbar({ user = null, onLogout = undefined }) {
                       <button
                         onClick={() => {
                           setMobileMenuOpen(false);
-                          onLogout?.();
+                          handleLogout();
                         }}
                         className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm font-medium text-rose-600 hover:bg-rose-50"
                       >
@@ -241,12 +264,20 @@ export default function Navbar({ user = null, onLogout = undefined }) {
                       </button>
                     </div>
                   </div>
-                )}
+                ) : null}
               </SheetContent>
             </Sheet>
           </div>
         </div>
       </div>
+      {logoutError ? (
+        <p
+          role="alert"
+          className="mx-auto max-w-7xl px-4 pb-2 text-right text-xs text-rose-600 sm:px-6 lg:px-8"
+        >
+          {logoutError}
+        </p>
+      ) : null}
     </header>
   );
 }

@@ -1,4 +1,5 @@
 import React, { Suspense } from "react";
+import { connection } from "next/server";
 import FeaturedBooks from "../components/FeaturedBooks";
 import BannerPage from "../components/BannerPage";
 import NewsletterScetion from "../components/NewsletterSection";
@@ -7,6 +8,8 @@ import WhyChooseSection from "../components/WhyChooseSection";
 
 
 async function FeaturedBooksSection() {
+  await connection();
+
   let books = [];
 
   try {

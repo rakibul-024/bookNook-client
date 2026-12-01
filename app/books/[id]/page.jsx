@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import BorrowBookModal from "@/components/BorrowBookModal";
 
 async function BookDetailsContent({ params }) {
   const { id } = await params;
@@ -148,18 +149,13 @@ async function BookDetailsContent({ params }) {
           </div>
 
           {/* Borrow Action Button */}
-          <div className="mt-7">
-            <Button
-              type="button"
-              disabled={!isAvailable}
-              className="h-12 w-full rounded-xl bg-[#047857] text-sm font-semibold text-white shadow-none transition-colors hover:bg-[#065F46] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
-            >
-              {isAvailable ? "Borrow This Book" : "Currently Unavailable"}
-            </Button>
-            <p className="mt-2.5 text-xs text-slate-400">
-              Free to borrow. Please return within 14 days.
-            </p>
-          </div>
+         {/* Borrow Action Button */}
+<div className="mt-7">
+  <BorrowBookModal book={book} availableCopies={availableCopies} />
+  <p className="mt-2.5 text-xs text-slate-400">
+    Free to borrow. Please return within 14 days.
+  </p>
+</div>
         </div>
       </div>
 
