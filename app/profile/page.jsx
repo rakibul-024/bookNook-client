@@ -106,7 +106,7 @@ export default function ProfilePage() {
         <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#067655]">
-              Your account
+             
             </p>
             <h1 className="mt-2 font-serif text-3xl tracking-tight text-[#132a20] sm:text-4xl">
               My Profile
