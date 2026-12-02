@@ -80,10 +80,10 @@ const AddBookPage = () => {
 
   // Clean neutral focus style without colorful outline
   const cleanInputClass =
-    "h-10 border-slate-200 text-[#0F172A] shadow-none focus:outline-none focus-visible:border-slate-400 focus-visible:ring-0 focus-visible:ring-offset-0";
+    "h-10 border-slate-200 dark:border-[#253831] text-[#0F172A] dark:text-[#E9F1ED] shadow-none focus:outline-none focus-visible:border-slate-400 focus-visible:ring-0 focus-visible:ring-offset-0";
 
   const cleanSelectTriggerClass =
-    "h-10 w-full border-slate-200 bg-white text-[#0F172A] shadow-none focus:outline-none focus:border-slate-400 focus:ring-0 focus-visible:border-slate-400 focus-visible:ring-0";
+    "h-10 w-full border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] text-[#0F172A] dark:text-[#E9F1ED] shadow-none focus:outline-none focus:border-slate-400 focus:ring-0 focus-visible:border-slate-400 focus-visible:ring-0";
 
   const handleFileSelect = (file) => {
     if (!file) return;
@@ -218,35 +218,35 @@ const AddBookPage = () => {
 
   if (isPending) {
     return (
-      <section className="flex min-h-[70vh] items-center justify-center bg-[#F8FAFC]">
-        <Loader2 className="h-6 w-6 animate-spin text-[#047857]" />
+      <section className="flex min-h-[70vh] items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1412]">
+        <Loader2 className="h-6 w-6 animate-spin text-[#047857] dark:text-[#34D399]" />
       </section>
     );
   }
 
   return (
-    <section className="min-h-screen bg-[#F8FAFC] px-4 py-12 sm:px-6 lg:px-8">
+    <section className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1412] px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl">
         {/* Page Header */}
         <div className="mb-8">
-          <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#047857]">
+          <p className="text-xs font-bold uppercase tracking-[0.15em] text-[#047857] dark:text-[#34D399]">
             Share a story
           </p>
-          <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#0F172A] sm:text-4xl">
+          <h1 className="mt-2 font-serif text-3xl font-normal tracking-tight text-[#0F172A] dark:text-[#E9F1ED] sm:text-4xl">
             Give a book a new beginning.
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Add a book to the community shelf. Someone&apos;s next favorite could be yours.
           </p>
         </div>
 
         {/* Shadcn Form Card */}
-        <Card className="border-slate-200/80 bg-white shadow-xs">
+        <Card className="border-slate-200/80 dark:border-[#253831]/80 bg-white dark:bg-[#13211C] shadow-xs">
           <CardHeader>
-            <CardTitle className="text-lg font-bold text-[#0F172A]">
+            <CardTitle className="text-lg font-bold text-[#0F172A] dark:text-[#E9F1ED]">
               Book information
             </CardTitle>
-            <CardDescription className="text-slate-500">
+            <CardDescription className="text-slate-500 dark:text-slate-400">
               A few details help readers discover your book.
             </CardDescription>
           </CardHeader>
@@ -256,8 +256,8 @@ const AddBookPage = () => {
               {/* Row 1: Book Title & Author */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="title" className="text-[#0F172A]">
-                    Book title <span className="text-rose-500">*</span>
+                  <Label htmlFor="title" className="text-[#0F172A] dark:text-[#E9F1ED]">
+                    Book title <span className="text-rose-500 dark:text-rose-400">*</span>
                   </Label>
                   <Input
                     id="title"
@@ -271,8 +271,8 @@ const AddBookPage = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="author" className="text-[#0F172A]">
-                    Author <span className="text-rose-500">*</span>
+                  <Label htmlFor="author" className="text-[#0F172A] dark:text-[#E9F1ED]">
+                    Author <span className="text-rose-500 dark:text-rose-400">*</span>
                   </Label>
                   <Input
                     id="author"
@@ -289,8 +289,8 @@ const AddBookPage = () => {
               {/* Row 2: Category & Language (with custom "Others" input) */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label className="text-[#0F172A]">
-                    Category <span className="text-rose-500">*</span>
+                  <Label className="text-[#0F172A] dark:text-[#E9F1ED]">
+                    Category <span className="text-rose-500 dark:text-rose-400">*</span>
                   </Label>
                   <Select
                     value={category}
@@ -299,7 +299,7 @@ const AddBookPage = () => {
                     <SelectTrigger className={cleanSelectTriggerClass}>
                       <SelectValue placeholder="Select a category" />
                     </SelectTrigger>
-                    <SelectContent className="border-slate-200 bg-white">
+                    <SelectContent className="border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C]">
                       {CATEGORIES.map((cat) => (
                         <SelectItem key={cat} value={cat}>
                           {cat}
@@ -311,8 +311,8 @@ const AddBookPage = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-[#0F172A]">
-                    Language <span className="text-rose-500">*</span>
+                  <Label className="text-[#0F172A] dark:text-[#E9F1ED]">
+                    Language <span className="text-rose-500 dark:text-rose-400">*</span>
                   </Label>
                   <Select
                     value={language}
@@ -324,7 +324,7 @@ const AddBookPage = () => {
                     <SelectTrigger className={cleanSelectTriggerClass}>
                       <SelectValue placeholder="Select a language" />
                     </SelectTrigger>
-                    <SelectContent className="border-slate-200 bg-white">
+                    <SelectContent className="border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C]">
                       {LANGUAGES.map((lang) => (
                         <SelectItem key={lang} value={lang}>
                           {lang}
@@ -349,8 +349,8 @@ const AddBookPage = () => {
               {/* Row 3: Total Copies */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="totalCopies" className="text-[#0F172A]">
-                    Total copies <span className="text-rose-500">*</span>
+                  <Label htmlFor="totalCopies" className="text-[#0F172A] dark:text-[#E9F1ED]">
+                    Total copies <span className="text-rose-500 dark:text-rose-400">*</span>
                   </Label>
                   <Input
                     id="totalCopies"
@@ -367,18 +367,18 @@ const AddBookPage = () => {
               {/* Row 4: Book Cover (Upload OR Direct Image Link) */}
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Label className="text-[#0F172A]">
-                    Book cover <span className="text-rose-500">*</span>
+                  <Label className="text-[#0F172A] dark:text-[#E9F1ED]">
+                    Book cover <span className="text-rose-500 dark:text-rose-400">*</span>
                   </Label>
 
-                  <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 text-xs">
+                  <div className="inline-flex rounded-lg border border-slate-200 dark:border-[#253831] bg-slate-100/80 dark:bg-[#17261F]/80 p-0.5 text-xs">
                     <button
                       type="button"
                       onClick={() => setCoverMode("upload")}
                       className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors ${
                         coverMode === "upload"
-                          ? "bg-white text-[#0F172A] shadow-2xs"
-                          : "text-slate-500 hover:text-slate-800"
+                          ? "bg-white dark:bg-[#13211C] text-[#0F172A] dark:text-[#E9F1ED] shadow-2xs"
+                          : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100"
                       }`}
                     >
                       <Upload className="h-3.5 w-3.5" />
@@ -389,8 +389,8 @@ const AddBookPage = () => {
                       onClick={() => setCoverMode("url")}
                       className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors ${
                         coverMode === "url"
-                          ? "bg-white text-[#0F172A] shadow-2xs"
-                          : "text-slate-500 hover:text-slate-800"
+                          ? "bg-white dark:bg-[#13211C] text-[#0F172A] dark:text-[#E9F1ED] shadow-2xs"
+                          : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100"
                       }`}
                     >
                       <Link2 className="h-3.5 w-3.5" />
@@ -410,12 +410,12 @@ const AddBookPage = () => {
                       onDrop={handleDrop}
                       className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-6 py-9 text-center transition-colors ${
                         isDragging
-                          ? "border-[#047857] bg-emerald-50/70"
-                          : "border-slate-300 bg-[#F8FAFC] hover:border-[#047857] hover:bg-emerald-50/40"
+                          ? "border-[#047857] bg-emerald-50/70 dark:bg-emerald-950/70"
+                          : "border-slate-300 dark:border-[#33463D] bg-[#F8FAFC] dark:bg-[#0B1412] hover:border-[#047857] hover:bg-emerald-50/40 dark:hover:bg-emerald-950/70"
                       }`}
                     >
-                      <Upload className="h-6 w-6 text-[#047857]" />
-                      <span className="mt-2.5 text-sm font-semibold text-[#047857]">
+                      <Upload className="h-6 w-6 text-[#047857] dark:text-[#34D399]" />
+                      <span className="mt-2.5 text-sm font-semibold text-[#047857] dark:text-[#34D399]">
                         Click to upload or drag and drop
                       </span>
                       <span className="mt-1 text-xs text-slate-400">
@@ -429,7 +429,7 @@ const AddBookPage = () => {
                       />
                     </label>
                   ) : (
-                    <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-3.5">
+                    <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#253831] bg-[#F8FAFC] dark:bg-[#0B1412] p-3.5">
                       <div className="flex items-center gap-4">
                         <img
                           src={coverPreview}
@@ -437,10 +437,10 @@ const AddBookPage = () => {
                           className="h-20 w-14 rounded-md object-cover shadow-xs"
                         />
                         <div>
-                          <p className="line-clamp-1 text-sm font-medium text-[#0F172A]">
+                          <p className="line-clamp-1 text-sm font-medium text-[#0F172A] dark:text-[#E9F1ED]">
                             {coverFile?.name}
                           </p>
-                          <p className="mt-0.5 text-xs text-slate-500">
+                          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
                             {(coverFile?.size / (1024 * 1024)).toFixed(2)} MB
                           </p>
                         </div>
@@ -451,7 +451,7 @@ const AddBookPage = () => {
                         size="icon"
                         onClick={removeCover}
                         aria-label="Remove cover image"
-                        className="text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                        className="text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/70 hover:text-rose-600 dark:hover:text-rose-400"
                       >
                         <X className="h-5 w-5" />
                       </Button>
@@ -467,12 +467,12 @@ const AddBookPage = () => {
                       className={cleanInputClass}
                     />
                     {imageUrlInput.trim() && (
-                      <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-3">
+                      <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#253831] bg-[#F8FAFC] dark:bg-[#0B1412] p-3">
                         <div className="flex items-center gap-3.5">
                           <img
                             src={imageUrlInput.trim()}
                             alt="Cover link preview"
-                            className="h-20 w-14 rounded-md border border-slate-200 bg-white object-cover"
+                            className="h-20 w-14 rounded-md border border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] object-cover"
                             onError={(e) => {
                               e.currentTarget.style.display = "none";
                             }}
@@ -480,7 +480,7 @@ const AddBookPage = () => {
                               e.currentTarget.style.display = "block";
                             }}
                           />
-                          <p className="line-clamp-1 max-w-md text-xs text-slate-500">
+                          <p className="line-clamp-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
                             {imageUrlInput.trim()}
                           </p>
                         </div>
@@ -490,7 +490,7 @@ const AddBookPage = () => {
                           size="icon"
                           onClick={() => setImageUrlInput("")}
                           aria-label="Clear image link"
-                          className="text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+                          className="text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/70 hover:text-rose-600 dark:hover:text-rose-400"
                         >
                           <X className="h-4 w-4" />
                         </Button>
@@ -502,8 +502,8 @@ const AddBookPage = () => {
 
               {/* Row 5: Description */}
               <div className="space-y-1.5">
-                <Label htmlFor="description" className="text-[#0F172A]">
-                  Description <span className="text-rose-500">*</span>
+                <Label htmlFor="description" className="text-[#0F172A] dark:text-[#E9F1ED]">
+                  Description <span className="text-rose-500 dark:text-rose-400">*</span>
                 </Label>
                 <Textarea
                   id="description"
@@ -512,7 +512,7 @@ const AddBookPage = () => {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="What makes this book worth picking up?"
-                  className="border-slate-200 text-[#0F172A] shadow-none focus:outline-none focus-visible:border-slate-400 focus-visible:ring-0 focus-visible:ring-offset-0"
+                  className="border-slate-200 dark:border-[#253831] text-[#0F172A] dark:text-[#E9F1ED] shadow-none focus:outline-none focus-visible:border-slate-400 focus-visible:ring-0 focus-visible:ring-offset-0"
                 />
               </div>
 
@@ -520,20 +520,20 @@ const AddBookPage = () => {
               <div>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="userName" className="text-[#0F172A]">
-                      Your name <span className="text-rose-500">*</span>
+                    <Label htmlFor="userName" className="text-[#0F172A] dark:text-[#E9F1ED]">
+                      Your name <span className="text-rose-500 dark:text-rose-400">*</span>
                     </Label>
                     <Input
                       id="userName"
                       type="text"
                       readOnly
                       value={currentUser?.name || ""}
-                      className={`${cleanInputClass} cursor-not-allowed bg-slate-100/80 text-slate-500`}
+                      className={`${cleanInputClass} cursor-not-allowed bg-slate-100/80 dark:bg-[#17261F]/80 text-slate-500 dark:text-slate-400`}
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="userEmail" className="text-[#0F172A]">
+                    <Label htmlFor="userEmail" className="text-[#0F172A] dark:text-[#E9F1ED]">
                       Email address
                     </Label>
                     <Input
@@ -541,7 +541,7 @@ const AddBookPage = () => {
                       type="email"
                       readOnly
                       value={currentUser?.email || ""}
-                      className="h-10 cursor-not-allowed border-slate-200 bg-slate-100/80 text-slate-500 shadow-none focus:outline-none focus-visible:border-slate-200 focus-visible:ring-0"
+                      className="h-10 cursor-not-allowed border-slate-200 dark:border-[#253831] bg-slate-100/80 dark:bg-[#17261F]/80 text-slate-500 dark:text-slate-400 shadow-none focus:outline-none focus-visible:border-slate-200 dark:focus-visible:border-[#253831] focus-visible:ring-0"
                     />
                   </div>
                 </div>
@@ -557,7 +557,7 @@ const AddBookPage = () => {
                   variant="outline"
                   onClick={() => router.back()}
                   disabled={loading}
-                  className="h-10 border-slate-200 px-5 text-[#0F172A] hover:bg-slate-50"
+                  className="h-10 border-slate-200 dark:border-[#253831] px-5 text-[#0F172A] dark:text-[#E9F1ED] hover:bg-slate-50 dark:hover:bg-[#17261F]"
                 >
                   Cancel
                 </Button>

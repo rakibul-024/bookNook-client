@@ -50,18 +50,18 @@ export default function FeaturedBooks({ books = [] }) {
     slideState.count > 0 ? (slideState.current / slideState.count) * 100 : 0;
 
   return (
-    <section className="bg-white py-16 sm:py-20 ">
+    <section className="bg-white dark:bg-[#13211C] py-16 sm:py-20 ">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] dark:text-[#34D399]">
               Curated Shelf
             </p>
-            <h2 className="mt-1.5 font-serif text-3xl font-normal tracking-tight text-[#0F172A] sm:text-4xl">
+            <h2 className="mt-1.5 font-serif text-3xl font-normal tracking-tight text-[#0F172A] dark:text-[#E9F1ED] sm:text-4xl">
               Featured Books
             </h2>
-            <p className="mt-1.5 text-sm text-slate-500">
+            <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
               Handpicked stories waiting for their next reader.
             </p>
           </div>
@@ -69,7 +69,7 @@ export default function FeaturedBooks({ books = [] }) {
           <Link href="/books">
             <Button
               variant="outline"
-              className="h-10 gap-2 rounded-lg border-[#047857] px-5 text-xs font-semibold uppercase tracking-wider text-[#047857] hover:bg-[#047857] hover:text-white"
+              className="h-10 gap-2 rounded-lg border-[#047857] px-5 text-xs font-semibold uppercase tracking-wider text-[#047857] dark:text-[#34D399] hover:bg-[#047857] hover:text-white"
             >
               <span>See All Books</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -102,10 +102,10 @@ export default function FeaturedBooks({ books = [] }) {
                 >
                   <article className="group flex flex-col">
                     {/* Soft Sage-Tint Cover Stage */}
-                    <div className="relative flex h-64 items-center justify-center rounded-2xl bg-[#0B2923]/[0.05] p-6 transition-colors duration-200 group-hover:bg-[#0B2923]/[0.08]">
+                    <div className="relative flex h-64 items-center justify-center rounded-2xl bg-[#0B2923]/[0.05] dark:bg-[#2C5646]/[0.05] p-6 transition-colors duration-200 group-hover:bg-[#0B2923]/[0.08] dark:group-hover:bg-[#2C5646]/[0.08]">
                       <span
-                        className={`absolute right-3.5 top-3.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-semibold shadow-2xs ${
-                          isAvailable ? "text-[#047857]" : "text-rose-600"
+                        className={`absolute right-3.5 top-3.5 rounded-full bg-white/95 dark:bg-[#13211C]/95 px-2.5 py-0.5 text-[11px] font-semibold shadow-2xs ${
+                          isAvailable ? "text-[#047857] dark:text-[#34D399]" : "text-rose-600 dark:text-rose-400"
                         }`}
                       >
                         {isAvailable ? `${copies} available` : "Unavailable"}
@@ -113,7 +113,7 @@ export default function FeaturedBooks({ books = [] }) {
 
                       <Link
                         href={`/books/${book._id}`}
-                        className="h-48 w-32 overflow-hidden rounded-[4px] bg-white shadow-[0_12px_26px_-6px_rgba(11,41,35,0.24)] transition-transform duration-300 group-hover:scale-[1.04]"
+                        className="h-48 w-32 overflow-hidden rounded-[4px] bg-white dark:bg-[#13211C] shadow-[0_12px_26px_-6px_rgba(11,41,35,0.24)] transition-transform duration-300 group-hover:scale-[1.04]"
                       >
                         <img
                           src={
@@ -128,22 +128,22 @@ export default function FeaturedBooks({ books = [] }) {
 
                     {/* Clean Editorial Details */}
                     <div className="mt-4 flex flex-col">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#047857]/80">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[#047857]/80 dark:text-[#34D399]/80">
                         {book.category || "General"}
                       </span>
 
-                      <h3 className="mt-1 line-clamp-1 font-serif text-xl font-medium text-[#0F172A]">
+                      <h3 className="mt-1 line-clamp-1 font-serif text-xl font-medium text-[#0F172A] dark:text-[#E9F1ED]">
                         {title}
                       </h3>
 
-                      <p className="mt-0.5 line-clamp-1 text-xs text-slate-500">
+                      <p className="mt-0.5 line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
                         by {book.author || "Unknown Author"}
                       </p>
 
                       <div className="mt-3.5">
                         <Link
                           href={`/books/${book._id}`}
-                          className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#047857] transition-colors hover:text-[#065F46]"
+                          className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-[#047857] dark:text-[#34D399] transition-colors hover:text-[#065F46] dark:hover:text-[#6EE7B7]"
                         >
                           <span>View Details</span>
                           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -158,12 +158,12 @@ export default function FeaturedBooks({ books = [] }) {
 
           {/* Bottom Counter, Progress Bar & Round Controls */}
           <div className="mt-10 flex items-center gap-6">
-            <span className="shrink-0 text-xs font-medium text-slate-500">
+            <span className="shrink-0 text-xs font-medium text-slate-500 dark:text-slate-400">
               {slideState.current}/{slideState.count}
             </span>
 
             {/* Thin Progress Line */}
-            <div className="h-[1.5px] flex-1 overflow-hidden bg-slate-200">
+            <div className="h-[1.5px] flex-1 overflow-hidden bg-slate-200 dark:bg-[#253831]">
               <div
                 className="h-full bg-[#047857] transition-all duration-300"
                 style={{ width: `${progressPercentage}%` }}
@@ -177,7 +177,7 @@ export default function FeaturedBooks({ books = [] }) {
                 onClick={() => api?.scrollPrev()}
                 disabled={!slideState.canPrev}
                 aria-label="Previous slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] transition-colors hover:border-[#047857] hover:text-[#047857] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] text-[#0F172A] dark:text-[#E9F1ED] transition-colors hover:border-[#047857] hover:text-[#047857] dark:hover:text-[#34D399] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -186,7 +186,7 @@ export default function FeaturedBooks({ books = [] }) {
                 onClick={() => api?.scrollNext()}
                 disabled={!slideState.canNext}
                 aria-label="Next slide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F172A] transition-colors hover:border-[#047857] hover:text-[#047857] disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] text-[#0F172A] dark:text-[#E9F1ED] transition-colors hover:border-[#047857] hover:text-[#047857] dark:hover:text-[#34D399] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>

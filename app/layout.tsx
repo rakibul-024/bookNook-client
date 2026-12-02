@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import FooterPage from "@/components/FooterPage";
 import NavbarPage from "@/components/NavbarPage";
 import { Toaster } from "@/components/ui/sonner";
+import ThemeProvider from "@/components/theme-provider";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -30,15 +31,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${jakarta.variable} ${lora.variable} h-full antialiased`}
     >
       <body>
-        <Suspense fallback={<div className="h-16 border-b border-slate-200 bg-white" />}>
-          <NavbarPage />
-        </Suspense>
-        <main>{children}</main>
-        <FooterPage></FooterPage>
-        <Toaster position="top-right" richColors />
+        <ThemeProvider>
+          <Suspense
+            fallback={
+              <div className="h-16 border-b border-slate-200 bg-white dark:border-[#253831] dark:bg-[#13211C]" />
+            }
+          >
+            <NavbarPage />
+          </Suspense>
+          <main>{children}</main>
+          <FooterPage></FooterPage>
+          <Toaster position="top-right" richColors />
+        </ThemeProvider>
       </body>
     </html>
   );

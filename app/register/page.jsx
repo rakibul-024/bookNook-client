@@ -95,14 +95,14 @@ const RegisterPage = () => {
   };
 
   return (
-    <section className="min-h-[calc(100vh-64px)] w-full bg-[#f8f9fa] flex items-center justify-center px-4 py-12 sm:py-16">
-      <div className="w-full max-w-115 rounded-2xl bg-white border border-[#e5e9ec] p-7 sm:p-10 shadow-xs">
+    <section className="min-h-[calc(100vh-64px)] w-full bg-[#f8f9fa] dark:bg-[#0B1412] flex items-center justify-center px-4 py-12 sm:py-16">
+      <div className="w-full max-w-115 rounded-2xl bg-white dark:bg-[#13211C] border border-[#e5e9ec] dark:border-[#253831] p-7 sm:p-10 shadow-xs">
         {/* Heading & Subtitle */}
         <div className="mb-7">
-          <h1 className="font-serif text-3xl sm:text-[34px] font-normal tracking-tight text-[#12261d] mb-2">
+          <h1 className="font-serif text-3xl sm:text-[34px] font-normal tracking-tight text-[#12261d] dark:text-[#E9F1ED] mb-2">
             Join our little book club.
           </h1>
-          <p className="text-sm text-[#64748b]">
+          <p className="text-sm text-[#64748b] dark:text-[#A7B8B0]">
             A world of stories. One free account.
           </p>
         </div>
@@ -113,7 +113,7 @@ const RegisterPage = () => {
           <div>
             <label
               htmlFor="name"
-              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] mb-1.5"
+              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] dark:text-[#E9F1ED] mb-1.5"
             >
               Full name
             </label>
@@ -124,7 +124,7 @@ const RegisterPage = () => {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Your full name"
-              className="w-full h-11 px-3.5 rounded-lg bg-white border border-[#dde2e7] text-sm text-[#12261d] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
+              className="w-full h-11 px-3.5 rounded-lg bg-white dark:bg-[#13211C] border border-[#dde2e7] dark:border-[#253831] text-sm text-[#12261d] dark:text-[#E9F1ED] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
             />
           </div>
 
@@ -132,7 +132,7 @@ const RegisterPage = () => {
           <div>
             <label
               htmlFor="email"
-              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] mb-1.5"
+              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] dark:text-[#E9F1ED] mb-1.5"
             >
               Email address
             </label>
@@ -143,14 +143,14 @@ const RegisterPage = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full h-11 px-3.5 rounded-lg bg-white border border-[#dde2e7] text-sm text-[#12261d] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
+              className="w-full h-11 px-3.5 rounded-lg bg-white dark:bg-[#13211C] border border-[#dde2e7] dark:border-[#253831] text-sm text-[#12261d] dark:text-[#E9F1ED] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
             />
           </div>
 
           <div>
             <label
               htmlFor="photoUrl"
-              className="mb-1.5 block text-xs font-semibold text-[#1e293b] sm:text-[13px]"
+              className="mb-1.5 block text-xs font-semibold text-[#1e293b] dark:text-[#E9F1ED] sm:text-[13px]"
             >
               Photo URL
             </label>
@@ -161,7 +161,7 @@ const RegisterPage = () => {
               value={photoUrl}
               onChange={(e) => setPhotoUrl(e.target.value)}
               placeholder="https://example.com/photo.jpg"
-              className="h-11 w-full rounded-lg border border-[#dde2e7] bg-white px-3.5 text-sm text-[#12261d] placeholder:text-[#94a3b8] transition-all focus:border-[#067655] focus:outline-none focus:ring-2 focus:ring-[#067655]/15"
+              className="h-11 w-full rounded-lg border border-[#dde2e7] dark:border-[#253831] bg-white dark:bg-[#13211C] px-3.5 text-sm text-[#12261d] dark:text-[#E9F1ED] placeholder:text-[#94a3b8] transition-all focus:border-[#067655] focus:outline-none focus:ring-2 focus:ring-[#067655]/15"
             />
           </div>
 
@@ -169,7 +169,7 @@ const RegisterPage = () => {
           <div>
             <label
               htmlFor="password"
-              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] mb-1.5"
+              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] dark:text-[#E9F1ED] mb-1.5"
             >
               Password
             </label>
@@ -180,9 +180,9 @@ const RegisterPage = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Create a strong password"
-              className="w-full h-11 px-3.5 rounded-lg bg-white border border-[#dde2e7] text-sm text-[#12261d] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
+              className="w-full h-11 px-3.5 rounded-lg bg-white dark:bg-[#13211C] border border-[#dde2e7] dark:border-[#253831] text-sm text-[#12261d] dark:text-[#E9F1ED] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
             />
-            <p className="text-[11px] text-[#64748b] mt-1.5">
+            <p className="text-[11px] text-[#64748b] dark:text-[#A7B8B0] mt-1.5">
               Use 6 or more characters, including uppercase and lowercase letters.
             </p>
           </div>
@@ -194,20 +194,20 @@ const RegisterPage = () => {
               type="checkbox"
               checked={agreed}
               onChange={(e) => setAgreed(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded border-[#cbd5e1] text-[#067655] focus:ring-[#067655] cursor-pointer accent-[#067655]"
+              className="mt-0.5 w-4 h-4 rounded border-[#cbd5e1] dark:border-[#33463D] text-[#067655] dark:text-[#34D399] focus:ring-[#067655] cursor-pointer accent-[#067655]"
             />
             <label
               htmlFor="terms"
-              className="text-xs text-[#64748b] leading-normal cursor-pointer select-none"
+              className="text-xs text-[#64748b] dark:text-[#A7B8B0] leading-normal cursor-pointer select-none"
             >
               I agree to the{" "}
-              <Link href="/terms" className="hover:underline text-[#475569]">
+              <Link href="/terms" className="hover:underline text-[#475569] dark:text-slate-300">
                 Terms of Service
               </Link>{" "}
               and{" "}
               <Link
                 href="/privacy-policy"
-                className="hover:underline text-[#475569]"
+                className="hover:underline text-[#475569] dark:text-slate-300"
               >
                 Privacy Policy
               </Link>
@@ -227,8 +227,8 @@ const RegisterPage = () => {
 
         {/* Divider */}
         <div className="relative my-6 flex items-center justify-center">
-          <div className="w-full border-t border-[#e2e8f0]" />
-          <span className="bg-white px-3 text-xs text-[#64748b] shrink-0">
+          <div className="w-full border-t border-[#e2e8f0] dark:border-[#253831]" />
+          <span className="bg-white dark:bg-[#13211C] px-3 text-xs text-[#64748b] dark:text-[#A7B8B0] shrink-0">
             or continue with
           </span>
         </div>
@@ -240,7 +240,7 @@ const RegisterPage = () => {
             type="button"
             onClick={() => handleSocialSignIn("google")}
             disabled={!!socialLoading}
-            className="w-full h-11 rounded-lg bg-white hover:bg-[#f8fafc] disabled:opacity-60 border border-[#dde2e7] text-sm font-semibold text-[#1e293b] flex items-center justify-center gap-2.5 transition-colors duration-200 cursor-pointer"
+            className="w-full h-11 rounded-lg bg-white dark:bg-[#13211C] hover:bg-[#f8fafc] dark:hover:bg-[#17261F] disabled:opacity-60 border border-[#dde2e7] dark:border-[#253831] text-sm font-semibold text-[#1e293b] dark:text-[#E9F1ED] flex items-center justify-center gap-2.5 transition-colors duration-200 cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path
@@ -270,7 +270,7 @@ const RegisterPage = () => {
             type="button"
             onClick={() => handleSocialSignIn("github")}
             disabled={!!socialLoading}
-            className="w-full h-11 rounded-lg bg-white hover:bg-[#f8fafc] disabled:opacity-60 border border-[#dde2e7] text-sm font-semibold text-[#1e293b] flex items-center justify-center gap-2.5 transition-colors duration-200 cursor-pointer"
+            className="w-full h-11 rounded-lg bg-white dark:bg-[#13211C] hover:bg-[#f8fafc] dark:hover:bg-[#17261F] disabled:opacity-60 border border-[#dde2e7] dark:border-[#253831] text-sm font-semibold text-[#1e293b] dark:text-[#E9F1ED] flex items-center justify-center gap-2.5 transition-colors duration-200 cursor-pointer"
           >
             <svg className="w-4 h-4 fill-[#1e293b]" viewBox="0 0 24 24">
               <path
@@ -286,11 +286,11 @@ const RegisterPage = () => {
         </div>
 
         {/* Footer Login Link */}
-        <p className="text-center text-xs sm:text-[13px] text-[#64748b] mt-6">
+        <p className="text-center text-xs sm:text-[13px] text-[#64748b] dark:text-[#A7B8B0] mt-6">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-semibold text-[#067655] hover:underline ml-1"
+            className="font-semibold text-[#067655] dark:text-[#34D399] hover:underline ml-1"
           >
             Log in
           </Link>

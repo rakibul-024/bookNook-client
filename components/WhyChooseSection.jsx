@@ -75,15 +75,15 @@ const WhyChooseSection = () => {
   return (
     <section
       id="how-it-works"
-      className=" w-full bg-white py-20 md:py-24 border-t border-[#eceeed]"
+      className=" w-full bg-white dark:bg-[#13211C] py-20 md:py-24 border-t border-[#eceeed] dark:border-[#253831]"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Centered Header */}
         <div className="max-w-xl mx-auto text-center mb-14">
-          <span className="block text-[11px] font-bold tracking-[0.15em] uppercase text-[#067655] mb-3">
+          <span className="block text-[11px] font-bold tracking-[0.15em] uppercase text-[#067655] dark:text-[#34D399] mb-3">
             WHY CHOOSE BOOKNOOK
           </span>
-          <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl lg:text-[42px] font-normal leading-[1.15] tracking-tight text-[#12261d]">
+          <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl lg:text-[42px] font-normal leading-[1.15] tracking-tight text-[#12261d] dark:text-[#E9F1ED]">
             A simpler way to read and share stories.
           </h2>
         </div>
@@ -93,18 +93,18 @@ const WhyChooseSection = () => {
           {FEATURES.map((item) => (
             <div
               key={item.id}
-              className="group rounded-2xl bg-[#f6f8f7] border border-transparent hover:border-[#cde0d7] hover:bg-white hover:shadow-lg transition-all duration-300 p-8 sm:p-9"
+              className="group rounded-2xl bg-[#f6f8f7] dark:bg-[#13211C] border border-transparent hover:border-[#cde0d7] dark:hover:border-[#2E5244] hover:bg-white dark:hover:bg-[#13211C] hover:shadow-lg transition-all duration-300 p-8 sm:p-9"
             >
               {/* Clean Icon Circle */}
-              <div className="w-12 h-12 rounded-full bg-[#e3f1eb] text-[#067655] flex items-center justify-center mb-6 group-hover:bg-[#067655] group-hover:text-white transition-colors duration-300">
+              <div className="w-12 h-12 rounded-full bg-[#e3f1eb] dark:bg-[#1E3A2E] text-[#067655] dark:text-[#34D399] flex items-center justify-center mb-6 group-hover:bg-[#067655] group-hover:text-white transition-colors duration-300">
                 {item.icon}
               </div>
 
-              <h3 className="font-[family-name:var(--font-fraunces)] text-2xl font-normal text-[#12261d] mb-3">
+              <h3 className="font-[family-name:var(--font-fraunces)] text-2xl font-normal text-[#12261d] dark:text-[#E9F1ED] mb-3">
                 {item.title}
               </h3>
 
-              <p className="text-sm sm:text-[15px] leading-relaxed text-[#5c6b64]">
+              <p className="text-sm sm:text-[15px] leading-relaxed text-[#5c6b64] dark:text-[#A7B8B0]">
                 {item.description}
               </p>
             </div>

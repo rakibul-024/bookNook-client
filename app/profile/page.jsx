@@ -115,12 +115,12 @@ export default function ProfilePage() {
 
   if (isPending || (!user && !error)) {
     return (
-      <section className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-[#f7f8f6] px-4">
+      <section className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-[#f7f8f6] dark:bg-[#0B1412] px-4">
         <div
-          className="flex items-center gap-2 text-sm text-[#52766d]"
+          className="flex items-center gap-2 text-sm text-[#52766d] dark:text-[#8FB3A5]"
           role="status"
         >
-          <LoaderCircle className="h-4 w-4 animate-spin text-[#067655]" />
+          <LoaderCircle className="h-4 w-4 animate-spin text-[#067655] dark:text-[#34D399]" />
           Loading your profile...
         </div>
       </section>
@@ -129,12 +129,12 @@ export default function ProfilePage() {
 
   if (error) {
     return (
-      <section className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-[#f7f8f6] px-4 py-12">
-        <div className="w-full max-w-lg rounded-2xl border border-red-200 bg-white p-7 text-center shadow-xs sm:p-10">
-          <h1 className="font-serif text-2xl text-[#132a20]">
+      <section className="flex min-h-[calc(100vh-64px)] items-center justify-center bg-[#f7f8f6] dark:bg-[#0B1412] px-4 py-12">
+        <div className="w-full max-w-lg rounded-2xl border border-red-200 dark:border-rose-900/70 bg-white dark:bg-[#13211C] p-7 text-center shadow-xs sm:p-10">
+          <h1 className="font-serif text-2xl text-[#132a20] dark:text-[#E9F1ED]">
             We couldn&apos;t load your profile
           </h1>
-          <p className="mt-3 text-sm text-slate-600">{error.message}</p>
+          <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{error.message}</p>
           <button
             type="button"
             onClick={() => refetch()}
@@ -158,22 +158,22 @@ export default function ProfilePage() {
   const displayImage = isEditing ? editedImage || undefined : user?.image || undefined;
 
   return (
-    <section className="min-h-[calc(100vh-64px)] bg-[#f7f8f6] px-4 py-14 sm:px-6 sm:py-20">
+    <section className="min-h-[calc(100vh-64px)] bg-[#f7f8f6] dark:bg-[#0B1412] px-4 py-14 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-3xl">
         {/* Top Page Title */}
         <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h1 className="font-serif text-3xl tracking-tight text-[#132a20] sm:text-4xl">
+            <h1 className="font-serif text-3xl tracking-tight text-[#132a20] dark:text-[#E9F1ED] sm:text-4xl">
               My Profile
             </h1>
-            <p className="mt-1.5 text-sm text-[#5c6b64]">
+            <p className="mt-1.5 text-sm text-[#5c6b64] dark:text-[#A7B8B0]">
               Manage your BookNook account details and reading activity.
             </p>
           </div>
 
           <Link
             href="/books"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#067655] transition-colors hover:text-[#05583f]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#067655] dark:text-[#34D399] transition-colors hover:text-[#05583f] dark:hover:text-[#6EE7B7]"
           >
             Browse books
             <ArrowRight className="h-4 w-4" />
@@ -181,7 +181,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Main Profile Card */}
-        <div className="overflow-hidden rounded-3xl border border-[#e3e7e4] bg-white shadow-xs">
+        <div className="overflow-hidden rounded-3xl border border-[#e3e7e4] dark:border-[#253831] bg-white dark:bg-[#13211C] shadow-xs">
           {/* Forest Green Cover Strip */}
           <div className="relative h-44 bg-gradient-to-r from-[#132a20] via-[#18392b] to-[#067655] sm:h-52">
             <div
@@ -204,7 +204,7 @@ export default function ProfilePage() {
                       alt={user?.name || "User"}
                       className="object-cover"
                     />
-                    <AvatarFallback className="bg-[#e3eee8] text-3xl font-semibold text-[#132a20]">
+                    <AvatarFallback className="bg-[#e3eee8] dark:bg-[#1E3A2E] text-3xl font-semibold text-[#132a20] dark:text-[#E9F1ED]">
                       {initials}
                     </AvatarFallback>
                   </Avatar>
@@ -232,15 +232,15 @@ export default function ProfilePage() {
 
                 <div className="pt-2 sm:pt-20">
                   <div className="flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
-                    <h2 className="font-serif text-2xl font-medium text-[#132a20]">
+                    <h2 className="font-serif text-2xl font-medium text-[#132a20] dark:text-[#E9F1ED]">
                       {user?.name || "BookNook reader"}
                     </h2>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#e8f3ee] px-2.5 py-0.5 text-[11px] font-semibold text-[#067655]">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#e8f3ee] dark:bg-[#1E3A2E] px-2.5 py-0.5 text-[11px] font-semibold text-[#067655] dark:text-[#34D399]">
                       <ShieldCheck className="h-3 w-3" />
                       Reader
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-[#5c6b64]">{user?.email}</p>
+                  <p className="mt-1 text-sm text-[#5c6b64] dark:text-[#A7B8B0]">{user?.email}</p>
                 </div>
               </div>
 
@@ -254,9 +254,9 @@ export default function ProfilePage() {
                       setEditedImage(user?.image || "");
                       setIsEditing(true);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#dce2de] bg-[#f8faf9] px-4 py-2 text-xs font-semibold text-[#132a20] transition-colors hover:bg-[#eef3f0] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#dce2de] dark:border-[#253831] bg-[#f8faf9] dark:bg-[#17261F] px-4 py-2 text-xs font-semibold text-[#132a20] dark:text-[#E9F1ED] transition-colors hover:bg-[#eef3f0] dark:hover:bg-[#1C2E28] cursor-pointer"
                   >
-                    <Edit3 className="h-3.5 w-3.5 text-[#067655]" />
+                    <Edit3 className="h-3.5 w-3.5 text-[#067655] dark:text-[#34D399]" />
                     Edit profile
                   </button>
                 ) : (
@@ -268,7 +268,7 @@ export default function ProfilePage() {
                         setEditedName(user?.name || "");
                         setEditedImage(user?.image || "");
                       }}
-                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-xl border border-slate-200 dark:border-[#253831] px-3.5 py-2 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-[#17261F] cursor-pointer"
                     >
                       <X className="h-3.5 w-3.5" />
                       Cancel
@@ -287,12 +287,12 @@ export default function ProfilePage() {
               </div>
             </div>
 
-            <div className="my-8 border-t border-[#edf0ee]" />
+            <div className="my-8 border-t border-[#edf0ee] dark:border-[#253831]" />
 
             {/* Account Information Grid */}
             <div className="grid gap-5 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#e6eae7] bg-[#fbfcfb] p-6">
-                <div className="flex items-center gap-2 text-[#52766d]">
+              <div className="rounded-2xl border border-[#e6eae7] dark:border-[#253831] bg-[#fbfcfb] dark:bg-[#13211C] p-6">
+                <div className="flex items-center gap-2 text-[#52766d] dark:text-[#8FB3A5]">
                   <UserRound className="h-4 w-4" />
                   <p className="text-xs font-semibold uppercase tracking-wider">
                     Full name
@@ -305,32 +305,32 @@ export default function ProfilePage() {
                     value={editedName}
                     onChange={(e) => setEditedName(e.target.value)}
                     placeholder="Enter your name"
-                    className="mt-3 h-10 w-full rounded-lg border border-[#067655] bg-white px-3 text-sm font-medium text-[#132a20] focus:outline-none focus:ring-2 focus:ring-[#067655]/15"
+                    className="mt-3 h-10 w-full rounded-lg border border-[#067655] bg-white dark:bg-[#13211C] px-3 text-sm font-medium text-[#132a20] dark:text-[#E9F1ED] focus:outline-none focus:ring-2 focus:ring-[#067655]/15"
                   />
                 ) : (
-                  <p className="mt-3 break-words text-base font-medium text-[#132a20]">
+                  <p className="mt-3 break-words text-base font-medium text-[#132a20] dark:text-[#E9F1ED]">
                     {user?.name || "Not provided"}
                   </p>
                 )}
               </div>
 
-              <div className="rounded-2xl border border-[#e6eae7] bg-[#fbfcfb] p-6">
-                <div className="flex items-center gap-2 text-[#52766d]">
+              <div className="rounded-2xl border border-[#e6eae7] dark:border-[#253831] bg-[#fbfcfb] dark:bg-[#13211C] p-6">
+                <div className="flex items-center gap-2 text-[#52766d] dark:text-[#8FB3A5]">
                   <Mail className="h-4 w-4" />
                   <p className="text-xs font-semibold uppercase tracking-wider">
                     Email address
                   </p>
                 </div>
-                <p className="mt-3 break-all text-base font-medium text-[#132a20]">
+                <p className="mt-3 break-all text-base font-medium text-[#132a20] dark:text-[#E9F1ED]">
                   {user?.email || "Not provided"}
                 </p>
               </div>
 
               {/* Profile Photo URL / Upload Box (Visible when editing) */}
               {isEditing && (
-                <div className="rounded-2xl border border-[#e6eae7] bg-[#fbfcfb] p-6 sm:col-span-2">
+                <div className="rounded-2xl border border-[#e6eae7] dark:border-[#253831] bg-[#fbfcfb] dark:bg-[#13211C] p-6 sm:col-span-2">
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2 text-[#52766d]">
+                    <div className="flex items-center gap-2 text-[#52766d] dark:text-[#8FB3A5]">
                       <ImagePlus className="h-4 w-4" />
                       <p className="text-xs font-semibold uppercase tracking-wider">
                         Profile picture URL or upload
@@ -339,7 +339,7 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="text-xs font-semibold text-[#067655] hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-[#067655] dark:text-[#34D399] hover:underline cursor-pointer"
                     >
                       Upload from device
                     </button>
@@ -350,9 +350,9 @@ export default function ProfilePage() {
                     value={editedImage}
                     onChange={(e) => setEditedImage(e.target.value)}
                     placeholder="https://example.com/photo.jpg"
-                    className="mt-3 h-10 w-full rounded-lg border border-[#067655] bg-white px-3 text-sm text-[#132a20] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#067655]/15"
+                    className="mt-3 h-10 w-full rounded-lg border border-[#067655] bg-white dark:bg-[#13211C] px-3 text-sm text-[#132a20] dark:text-[#E9F1ED] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#067655]/15"
                   />
-                  <p className="mt-1.5 text-[11px] text-[#64736c]">
+                  <p className="mt-1.5 text-[11px] text-[#64736c] dark:text-[#8C9E96]">
                     Paste an image link or click the camera icon / &ldquo;Upload from device&rdquo; (max 1MB).
                   </p>
                 </div>
@@ -360,18 +360,18 @@ export default function ProfilePage() {
             </div>
 
             {/* Bottom Quick Actions Bar */}
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#f4f7f5] px-5 py-4">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#f4f7f5] dark:bg-[#17261F] px-5 py-4">
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/my-books"
-                  className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-[#132a20] shadow-2xs transition-colors hover:text-[#067655]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-white dark:bg-[#13211C] px-4 py-2.5 text-xs font-semibold text-[#132a20] dark:text-[#E9F1ED] shadow-2xs transition-colors hover:text-[#067655] dark:hover:text-[#34D399]"
                 >
-                  <BookOpen className="h-3.5 w-3.5 text-[#067655]" />
+                  <BookOpen className="h-3.5 w-3.5 text-[#067655] dark:text-[#34D399]" />
                   My Books
                 </Link>
                 <Link
                   href="/my-borrows"
-                  className="inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-[#132a20] shadow-2xs transition-colors hover:text-[#067655]"
+                  className="inline-flex items-center gap-2 rounded-lg bg-white dark:bg-[#13211C] px-4 py-2.5 text-xs font-semibold text-[#132a20] dark:text-[#E9F1ED] shadow-2xs transition-colors hover:text-[#067655] dark:hover:text-[#34D399]"
                 >
                   My Borrows
                 </Link>
@@ -381,7 +381,7 @@ export default function ProfilePage() {
                 type="button"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold text-red-600 transition-colors hover:bg-red-50 disabled:opacity-60 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold text-red-600 dark:text-red-400 transition-colors hover:bg-red-50 dark:hover:bg-red-950/70 disabled:opacity-60 cursor-pointer"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 {loggingOut ? "Logging out..." : "Logout"}

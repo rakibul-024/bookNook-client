@@ -6,6 +6,7 @@ import NewsletterSection from "../components/NewsletterSection";
 import ReviewsPage from "../components/reviewsPage";
 import WhyChooseSection from "../components/WhyChooseSection";
 import LoadingSpinner from "@/components/LoadingSpinner";
+import { getApiEndpoint } from "@/lib/api-url";
 
 export const metadata = {
   title: "Home",
@@ -17,8 +18,11 @@ async function FeaturedBooksSection() {
   let books = [];
 
   try {
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-    const res = await fetch(`${apiUrl}/books?limit=6`, { cache: "no-store" });
+    const booksUrl = getApiEndpoint("books");
+    booksUrl.searchParams.set("sort", "createdAt");
+    booksUrl.searchParams.set("order", "desc");
+    booksUrl.searchParams.set("limit", "6");
+    const res = await fetch(booksUrl, { cache: "no-store" });
     if (res.ok) {
       books = await res.json();
     }

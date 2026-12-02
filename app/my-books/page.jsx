@@ -116,18 +116,18 @@ export default function MyBooksPage() {
   }
 
   return (
-    <section className="min-h-screen bg-[#F8FAFC] px-4 py-10 sm:px-6 lg:px-8">
+    <section className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1412] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         {/* Page Header */}
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-6 sm:flex-row sm:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-slate-200/80 dark:border-[#253831]/80 pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] dark:text-[#34D399]">
               Personal Shelf
             </p>
-            <h1 className="mt-1.5 font-serif text-3xl font-normal tracking-tight text-[#0F172A]">
+            <h1 className="mt-1.5 font-serif text-3xl font-normal tracking-tight text-[#0F172A] dark:text-[#E9F1ED]">
               My Books
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Manage the books you have shared with the BookNook community.
             </p>
           </div>
@@ -142,14 +142,14 @@ export default function MyBooksPage() {
 
         {/* Empty State */}
         {books.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200/80 bg-white px-6 py-16 text-center shadow-2xs">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0B2923]/[0.06] text-[#047857]">
+          <div className="rounded-2xl border border-slate-200/80 dark:border-[#253831]/80 bg-white dark:bg-[#13211C] px-6 py-16 text-center shadow-2xs">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0B2923]/[0.06] dark:bg-[#2C5646]/[0.06] text-[#047857] dark:text-[#34D399]">
               <Library className="h-5 w-5" />
             </div>
-            <h2 className="mt-4 font-serif text-xl text-[#0F172A]">
+            <h2 className="mt-4 font-serif text-xl text-[#0F172A] dark:text-[#E9F1ED]">
               You haven&apos;t added any books yet
             </h2>
-            <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-slate-500">
+            <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               Share a book from your shelf so fellow readers can discover and borrow it.
             </p>
             <Link href="/add-book" className="mt-6 inline-block">
@@ -172,13 +172,13 @@ export default function MyBooksPage() {
               return (
                 <article
                   key={book._id}
-                  className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-200/80 dark:border-[#253831]/80 bg-white dark:bg-[#13211C] p-5 shadow-2xs sm:flex-row sm:items-center"
                 >
                   {/* Left: Cover & Book Info */}
                   <div className="flex items-start gap-4">
                     <Link
                       href={`/books/${book._id}`}
-                      className="h-24 w-16 shrink-0 overflow-hidden rounded-md bg-slate-100 shadow-xs"
+                      className="h-24 w-16 shrink-0 overflow-hidden rounded-md bg-slate-100 dark:bg-[#17261F] shadow-xs"
                     >
                       <img
                         src={
@@ -193,21 +193,21 @@ export default function MyBooksPage() {
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         {book.category && (
-                          <span className="rounded bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">
+                          <span className="rounded bg-amber-50 dark:bg-amber-950/70 px-2 py-0.5 text-[11px] font-medium text-amber-800 dark:text-amber-300">
                             {book.category}
                           </span>
                         )}
-                        <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#047857]">
+                        <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/70 px-2.5 py-0.5 text-[11px] font-semibold text-[#047857] dark:text-[#34D399]">
                           {availableCopies} / {totalCopies} available
                         </span>
                       </div>
 
                       <Link href={`/books/${book._id}`}>
-                        <h3 className="mt-1.5 font-serif text-lg font-medium text-[#0F172A] hover:text-[#047857]">
+                        <h3 className="mt-1.5 font-serif text-lg font-medium text-[#0F172A] dark:text-[#E9F1ED] hover:text-[#047857] dark:hover:text-[#34D399]">
                           {title}
                         </h3>
                       </Link>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         by {book.author || "Unknown Author"} •{" "}
                         {book.language || "English"}
                       </p>
@@ -227,7 +227,7 @@ export default function MyBooksPage() {
                           availableCopies,
                         })
                       }
-                      className="h-9 gap-1.5 rounded-lg border-slate-200 px-3.5 text-xs font-semibold text-[#0F172A] hover:border-[#047857] hover:text-[#047857]"
+                      className="h-9 gap-1.5 rounded-lg border-slate-200 dark:border-[#253831] px-3.5 text-xs font-semibold text-[#0F172A] dark:text-[#E9F1ED] hover:border-[#047857] hover:text-[#047857] dark:hover:text-[#34D399]"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                       <span>Edit</span>
@@ -237,7 +237,7 @@ export default function MyBooksPage() {
                       type="button"
                       variant="outline"
                       onClick={() => setDeletingBook(book)}
-                      className="h-9 gap-1.5 rounded-lg border-rose-200 px-3.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 hover:text-rose-700"
+                      className="h-9 gap-1.5 rounded-lg border-rose-200 dark:border-rose-900/70 px-3.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/70 hover:text-rose-700 dark:hover:text-rose-300"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                       <span>Delete</span>
@@ -253,20 +253,20 @@ export default function MyBooksPage() {
       {/* Edit Book Modal */}
       {editingBook && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] p-6 shadow-xl">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#047857]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#047857] dark:text-[#34D399]">
                   Update Details
                 </p>
-                <h3 className="mt-0.5 font-serif text-xl text-[#0F172A]">
+                <h3 className="mt-0.5 font-serif text-xl text-[#0F172A] dark:text-[#E9F1ED]">
                   Edit Book
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingBook(null)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-[#17261F] hover:text-slate-600 dark:hover:text-slate-300"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -275,32 +275,32 @@ export default function MyBooksPage() {
             <form onSubmit={handleUpdateBook} className="mt-5 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-[#0F172A]">Book Title</Label>
+                  <Label className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">Book Title</Label>
                   <Input
                     required
                     value={editingBook.title || ""}
                     onChange={(e) =>
                       setEditingBook({ ...editingBook, title: e.target.value })
                     }
-                    className="h-10 border-slate-200 text-xs"
+                    className="h-10 border-slate-200 dark:border-[#253831] text-xs"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-[#0F172A]">Author</Label>
+                  <Label className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">Author</Label>
                   <Input
                     required
                     value={editingBook.author || ""}
                     onChange={(e) =>
                       setEditingBook({ ...editingBook, author: e.target.value })
                     }
-                    className="h-10 border-slate-200 text-xs"
+                    className="h-10 border-slate-200 dark:border-[#253831] text-xs"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-[#0F172A]">Category</Label>
+                  <Label className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">Category</Label>
                   <Input
                     value={editingBook.category || ""}
                     onChange={(e) =>
@@ -309,11 +309,11 @@ export default function MyBooksPage() {
                         category: e.target.value,
                       })
                     }
-                    className="h-10 border-slate-200 text-xs"
+                    className="h-10 border-slate-200 dark:border-[#253831] text-xs"
                   />
                 </div>
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-[#0F172A]">Language</Label>
+                  <Label className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">Language</Label>
                   <Input
                     value={editingBook.language || ""}
                     onChange={(e) =>
@@ -322,14 +322,14 @@ export default function MyBooksPage() {
                         language: e.target.value,
                       })
                     }
-                    className="h-10 border-slate-200 text-xs"
+                    className="h-10 border-slate-200 dark:border-[#253831] text-xs"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4">
                 <div className="space-y-1.5">
-                  <Label className="text-xs text-[#0F172A]">Total Copies</Label>
+                  <Label className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">Total Copies</Label>
                   <Input
                     type="number"
                     min="1"
@@ -341,17 +341,17 @@ export default function MyBooksPage() {
                         totalCopies: Number(e.target.value),
                       })
                     }
-                    className="h-10 border-slate-200 text-xs"
+                    className="h-10 border-slate-200 dark:border-[#253831] text-xs"
                   />
                 </div>
               </div>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Available copies are recalculated from active borrows when the
                 total is changed.
               </p>
 
               <div className="space-y-1.5">
-                <Label className="text-xs text-[#0F172A]">
+                <Label className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">
                   Cover Image URL
                 </Label>
                 <Input
@@ -360,12 +360,12 @@ export default function MyBooksPage() {
                   onChange={(e) =>
                     setEditingBook({ ...editingBook, image: e.target.value })
                   }
-                  className="h-10 border-slate-200 text-xs"
+                  className="h-10 border-slate-200 dark:border-[#253831] text-xs"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs text-[#0F172A]">Description</Label>
+                <Label className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">Description</Label>
                 <textarea
                   rows={3}
                   value={editingBook.description || ""}
@@ -375,7 +375,7 @@ export default function MyBooksPage() {
                       description: e.target.value,
                     })
                   }
-                  className="w-full rounded-md border border-slate-200 p-2.5 text-xs text-[#0F172A] focus:border-slate-400 focus:outline-none"
+                  className="w-full rounded-md border border-slate-200 dark:border-[#253831] p-2.5 text-xs text-[#0F172A] dark:text-[#E9F1ED] focus:border-slate-400 focus:outline-none"
                 />
               </div>
 
@@ -385,7 +385,7 @@ export default function MyBooksPage() {
                   variant="outline"
                   onClick={() => setEditingBook(null)}
                   disabled={saving}
-                  className="h-10 border-slate-200 text-xs"
+                  className="h-10 border-slate-200 dark:border-[#253831] text-xs"
                 >
                   Cancel
                 </Button>
@@ -408,11 +408,11 @@ export default function MyBooksPage() {
       {/* Delete Confirmation Modal */}
       {deletingBook && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-            <h3 className="font-serif text-xl text-[#0F172A]">Delete Book?</h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-500">
+          <div className="w-full max-w-sm rounded-2xl border border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] p-6 shadow-xl">
+            <h3 className="font-serif text-xl text-[#0F172A] dark:text-[#E9F1ED]">Delete Book?</h3>
+            <p className="mt-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               Are you sure you want to remove{" "}
-              <span className="font-semibold text-[#0F172A]">
+              <span className="font-semibold text-[#0F172A] dark:text-[#E9F1ED]">
                 {deletingBook.title || deletingBook.bookName}
               </span>{" "}
               from the library? This action cannot be undone.
@@ -424,7 +424,7 @@ export default function MyBooksPage() {
                 variant="outline"
                 onClick={() => setDeletingBook(null)}
                 disabled={deleting}
-                className="h-9 border-slate-200 text-xs"
+                className="h-9 border-slate-200 dark:border-[#253831] text-xs"
               >
                 Cancel
               </Button>

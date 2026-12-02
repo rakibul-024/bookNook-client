@@ -91,27 +91,27 @@ export default function BorrowBookModal({ book, availableCopies }) {
         type="button"
         disabled={!isAvailable}
         onClick={handleOpenModal}
-        className="h-12 w-full rounded-xl bg-[#047857] text-sm font-semibold text-white shadow-none transition-colors hover:bg-[#065F46] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
+        className="h-12 w-full rounded-xl bg-[#047857] text-sm font-semibold text-white shadow-none transition-colors hover:bg-[#065F46] disabled:cursor-not-allowed disabled:bg-slate-200 dark:disabled:bg-[#253831] disabled:text-slate-500 dark:disabled:text-slate-400"
       >
         {isAvailable ? "Borrow This Book" : "Not Available"}
       </Button>
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] p-6 shadow-xl">
             <div className="flex items-start justify-between">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#047857]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#047857] dark:text-[#34D399]">
                   Confirm Borrow
                 </p>
-                <h3 className="mt-1 font-serif text-xl text-[#0F172A]">
+                <h3 className="mt-1 font-serif text-xl text-[#0F172A] dark:text-[#E9F1ED]">
                   {title}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+                className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-[#17261F] hover:text-slate-600 dark:hover:text-slate-300"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -119,7 +119,7 @@ export default function BorrowBookModal({ book, availableCopies }) {
 
             <form onSubmit={handleBorrow} noValidate className="mt-5 space-y-4">
               <div className="space-y-1.5">
-                <Label htmlFor="borrowerName" className="text-xs text-[#0F172A]">
+                <Label htmlFor="borrowerName" className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">
                   Borrower Name
                 </Label>
                 <Input
@@ -127,21 +127,21 @@ export default function BorrowBookModal({ book, availableCopies }) {
                   type="text"
                   readOnly
                   value={borrowerName}
-                  className="h-10 border-slate-200 bg-slate-50 text-xs text-slate-600 focus-visible:border-slate-400 focus-visible:ring-0"
+                  className="h-10 border-slate-200 dark:border-[#253831] bg-slate-50 dark:bg-[#17261F] text-xs text-slate-600 dark:text-slate-300 focus-visible:border-slate-400 focus-visible:ring-0"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs text-[#0F172A]">Borrower Email</Label>
+                <Label className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">Borrower Email</Label>
                 <Input
                   readOnly
                   value={currentUser?.email || ""}
-                  className="h-10 border-slate-200 bg-slate-50 text-xs text-slate-600 focus-visible:ring-0"
+                  className="h-10 border-slate-200 dark:border-[#253831] bg-slate-50 dark:bg-[#17261F] text-xs text-slate-600 dark:text-slate-300 focus-visible:ring-0"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="returnDate" className="text-xs text-[#0F172A]">
+                <Label htmlFor="returnDate" className="text-xs text-[#0F172A] dark:text-[#E9F1ED]">
                   Return Date (Within 14 days)
                 </Label>
                 <Input
@@ -151,7 +151,7 @@ export default function BorrowBookModal({ book, availableCopies }) {
                   value={returnDate}
                   min={new Date().toISOString().split("T")[0]}
                   onChange={(e) => setReturnDate(e.target.value)}
-                  className="h-10 border-slate-200 text-xs text-[#0F172A] focus-visible:border-slate-400 focus-visible:ring-0"
+                  className="h-10 border-slate-200 dark:border-[#253831] text-xs text-[#0F172A] dark:text-[#E9F1ED] focus-visible:border-slate-400 focus-visible:ring-0"
                 />
               </div>
 
@@ -161,7 +161,7 @@ export default function BorrowBookModal({ book, availableCopies }) {
                   variant="outline"
                   onClick={() => setOpen(false)}
                   disabled={loading}
-                  className="h-10 border-slate-200 text-xs text-[#0F172A]"
+                  className="h-10 border-slate-200 dark:border-[#253831] text-xs text-[#0F172A] dark:text-[#E9F1ED]"
                 >
                   Cancel
                 </Button>

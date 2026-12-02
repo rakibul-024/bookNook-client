@@ -29,21 +29,21 @@ function getDueStatus(returnDate) {
   if (diffDays < 0) {
     return {
       label: `Overdue by ${Math.abs(diffDays)} ${Math.abs(diffDays) === 1 ? "day" : "days"}`,
-      style: "bg-rose-50 text-rose-700 border-rose-200/70",
+      style: "bg-rose-50 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border-rose-200/70 dark:border-rose-900/70",
     };
   }
   if (diffDays === 0) {
     return {
       label: "Due today",
-      style: "bg-amber-50 text-amber-800 border-amber-200/70",
+      style: "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200/70 dark:border-amber-900/70",
     };
   }
   return {
     label: `${diffDays} ${diffDays === 1 ? "day" : "days"} left`,
     style:
       diffDays <= 3
-        ? "bg-amber-50 text-amber-800 border-amber-200/70"
-        : "bg-emerald-50 text-[#047857] border-emerald-200/70",
+        ? "bg-amber-50 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border-amber-200/70 dark:border-amber-900/70"
+        : "bg-emerald-50 dark:bg-emerald-950/70 text-[#047857] dark:text-[#34D399] border-emerald-200/70 dark:border-emerald-900/70",
   };
 }
 
@@ -100,8 +100,8 @@ export default function MyBorrowsPage() {
 
   if (isPending || loading) {
     return (
-      <section className="flex min-h-[70vh] items-center justify-center bg-[#F8FAFC]">
-        <Loader2 className="h-6 w-6 animate-spin text-[#047857]" />
+      <section className="flex min-h-[70vh] items-center justify-center bg-[#F8FAFC] dark:bg-[#0B1412]">
+        <Loader2 className="h-6 w-6 animate-spin text-[#047857] dark:text-[#34D399]" />
       </section>
     );
   }
@@ -110,18 +110,18 @@ export default function MyBorrowsPage() {
   const activeCount = borrows.length;
 
   return (
-    <section className="min-h-screen bg-[#F8FAFC] px-4 py-10 sm:px-6 lg:px-8">
+    <section className="min-h-screen bg-[#F8FAFC] dark:bg-[#0B1412] px-4 py-10 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-5xl">
         {/* Page Header */}
-        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-slate-200/80 pb-6 sm:flex-row sm:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 border-b border-slate-200/80 dark:border-[#253831]/80 pb-6 sm:flex-row sm:items-end">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857]">
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#047857] dark:text-[#34D399]">
               Reading Log
             </p>
-            <h1 className="mt-1.5 font-serif text-3xl font-normal tracking-tight text-[#0F172A]">
+            <h1 className="mt-1.5 font-serif text-3xl font-normal tracking-tight text-[#0F172A] dark:text-[#E9F1ED]">
               My Borrows
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
               Track the books you have borrowed and return them when finished.
             </p>
           </div>
@@ -129,7 +129,7 @@ export default function MyBorrowsPage() {
           <Link href="/books">
             <Button
               variant="outline"
-              className="h-10 border-[#047857] text-xs font-semibold text-[#047857] hover:bg-[#047857] hover:text-white"
+              className="h-10 border-[#047857] text-xs font-semibold text-[#047857] dark:text-[#34D399] hover:bg-[#047857] hover:text-white"
             >
               Browse More Books
             </Button>
@@ -139,19 +139,19 @@ export default function MyBorrowsPage() {
         {/* Mini Reading Summary Stats */}
         {totalCount > 0 && (
           <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4">
-            <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-2xs">
+            <div className="rounded-xl border border-slate-200/80 dark:border-[#253831]/80 bg-white dark:bg-[#13211C] px-4 py-3.5 shadow-2xs">
               <p className="text-[11px] font-medium text-slate-400">
                 Total Borrowed
               </p>
-              <p className="mt-1 font-serif text-2xl text-[#0F172A]">
+              <p className="mt-1 font-serif text-2xl text-[#0F172A] dark:text-[#E9F1ED]">
                 {totalCount}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-2xs">
+            <div className="rounded-xl border border-slate-200/80 dark:border-[#253831]/80 bg-white dark:bg-[#13211C] px-4 py-3.5 shadow-2xs">
               <p className="text-[11px] font-medium text-slate-400">
                 Currently Reading
               </p>
-              <p className="mt-1 font-serif text-2xl text-[#047857]">
+              <p className="mt-1 font-serif text-2xl text-[#047857] dark:text-[#34D399]">
                 {activeCount}
               </p>
             </div>
@@ -160,14 +160,14 @@ export default function MyBorrowsPage() {
 
         {/* Empty State */}
         {totalCount === 0 ? (
-          <div className="rounded-2xl border border-slate-200/80 bg-white px-6 py-16 text-center shadow-2xs">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0B2923]/[0.06] text-[#047857]">
+          <div className="rounded-2xl border border-slate-200/80 dark:border-[#253831]/80 bg-white dark:bg-[#13211C] px-6 py-16 text-center shadow-2xs">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0B2923]/[0.06] dark:bg-[#2C5646]/[0.06] text-[#047857] dark:text-[#34D399]">
               <BookOpen className="h-5 w-5" />
             </div>
-            <h2 className="mt-4 font-serif text-xl text-[#0F172A]">
+            <h2 className="mt-4 font-serif text-xl text-[#0F172A] dark:text-[#E9F1ED]">
               No borrowed books yet
             </h2>
-            <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-slate-500">
+            <p className="mx-auto mt-1.5 max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">
               Explore our community shelf and borrow your next favorite read for free.
             </p>
             <Link href="/books" className="mt-6 inline-block">
@@ -177,10 +177,10 @@ export default function MyBorrowsPage() {
             </Link>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
+          <div className="overflow-x-auto rounded-2xl border border-slate-200/80 dark:border-[#253831]/80 bg-white dark:bg-[#13211C] shadow-2xs">
             <table className="w-full min-w-[760px] border-collapse text-left">
-              <thead className="border-b border-slate-200 bg-slate-50/80">
-                <tr className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+              <thead className="border-b border-slate-200 dark:border-[#253831] bg-slate-50/80 dark:bg-[#17261F]/80">
+                <tr className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   <th scope="col" className="px-5 py-4">Book</th>
                   <th scope="col" className="px-5 py-4">Borrow Date</th>
                   <th scope="col" className="px-5 py-4">Return Date</th>
@@ -188,7 +188,7 @@ export default function MyBorrowsPage() {
                   <th scope="col" className="px-5 py-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-[#1E2E27]">
                 {borrows.map((item) => {
                   const dueStatus = getDueStatus(item.returnDate);
 
@@ -214,7 +214,7 @@ export default function MyBorrowsPage() {
                         <div className="flex items-center gap-3">
                           <Link
                             href={`/books/${item.bookId}`}
-                            className="h-16 w-12 shrink-0 overflow-hidden rounded bg-slate-100"
+                            className="h-16 w-12 shrink-0 overflow-hidden rounded bg-slate-100 dark:bg-[#17261F]"
                           >
                             <img
                               src={
@@ -228,28 +228,28 @@ export default function MyBorrowsPage() {
                           <div className="min-w-0">
                             <Link
                               href={`/books/${item.bookId}`}
-                              className="line-clamp-1 text-sm font-semibold text-[#0F172A] hover:text-[#047857]"
+                              className="line-clamp-1 text-sm font-semibold text-[#0F172A] dark:text-[#E9F1ED] hover:text-[#047857] dark:hover:text-[#34D399]"
                             >
                               {item.bookTitle}
                             </Link>
-                            <p className="mt-1 line-clamp-1 text-xs text-slate-500">
+                            <p className="mt-1 line-clamp-1 text-xs text-slate-500 dark:text-slate-400">
                               by {item.author || "Unknown Author"}
                             </p>
                             {item.category && (
-                              <span className="mt-1 inline-block text-[10px] font-medium text-[#047857]">
+                              <span className="mt-1 inline-block text-[10px] font-medium text-[#047857] dark:text-[#34D399]">
                                 {item.category}
                               </span>
                             )}
                           </div>
                         </div>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
                         <span className="inline-flex items-center gap-2">
                           <Calendar className="h-4 w-4 text-slate-400" />
                           {borrowedDate}
                         </span>
                       </td>
-                      <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600 dark:text-slate-300">
                         {dueDate}
                       </td>
                       <td className="px-5 py-4">

@@ -72,14 +72,14 @@ const LoginPage = () => {
   };
 
   return (
-    <section className="min-h-[calc(100vh-64px)] w-full bg-[#f8f9fa] flex items-center justify-center px-4 py-12 sm:py-16">
-      <div className="w-full max-w-115 rounded-2xl bg-white border border-[#e5e9ec] p-7 sm:p-10 shadow-xs">
+    <section className="min-h-[calc(100vh-64px)] w-full bg-[#f8f9fa] dark:bg-[#0B1412] flex items-center justify-center px-4 py-12 sm:py-16">
+      <div className="w-full max-w-115 rounded-2xl bg-white dark:bg-[#13211C] border border-[#e5e9ec] dark:border-[#253831] p-7 sm:p-10 shadow-xs">
         {/* Heading & Subtitle */}
         <div className="mb-7">
-          <h1 className="font-serif text-3xl sm:text-[34px] font-normal tracking-tight text-[#12261d] mb-2">
+          <h1 className="font-serif text-3xl sm:text-[34px] font-normal tracking-tight text-[#12261d] dark:text-[#E9F1ED] mb-2">
             Welcome back, reader.
           </h1>
-          <p className="text-sm text-[#64748b]">
+          <p className="text-sm text-[#64748b] dark:text-[#A7B8B0]">
             Your next chapter is right where you left it.
           </p>
         </div>
@@ -90,7 +90,7 @@ const LoginPage = () => {
           <div>
             <label
               htmlFor="email"
-              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] mb-1.5"
+              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] dark:text-[#E9F1ED] mb-1.5"
             >
               Email address
             </label>
@@ -101,7 +101,7 @@ const LoginPage = () => {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full h-11 px-3.5 rounded-lg bg-white border border-[#dde2e7] text-sm text-[#12261d] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
+              className="w-full h-11 px-3.5 rounded-lg bg-white dark:bg-[#13211C] border border-[#dde2e7] dark:border-[#253831] text-sm text-[#12261d] dark:text-[#E9F1ED] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
             />
           </div>
 
@@ -109,7 +109,7 @@ const LoginPage = () => {
           <div>
             <label
               htmlFor="password"
-              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] mb-1.5"
+              className="block text-xs sm:text-[13px] font-semibold text-[#1e293b] dark:text-[#E9F1ED] mb-1.5"
             >
               Password
             </label>
@@ -120,7 +120,7 @@ const LoginPage = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full h-11 px-3.5 rounded-lg bg-white border border-[#dde2e7] text-sm text-[#12261d] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
+              className="w-full h-11 px-3.5 rounded-lg bg-white dark:bg-[#13211C] border border-[#dde2e7] dark:border-[#253831] text-sm text-[#12261d] dark:text-[#E9F1ED] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
             />
           </div>
 
@@ -132,11 +132,11 @@ const LoginPage = () => {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded border-[#cbd5e1] text-[#067655] focus:ring-[#067655] cursor-pointer accent-[#067655]"
+                className="w-4 h-4 rounded border-[#cbd5e1] dark:border-[#33463D] text-[#067655] dark:text-[#34D399] focus:ring-[#067655] cursor-pointer accent-[#067655]"
               />
               <label
                 htmlFor="remember"
-                className="text-xs text-[#64748b] cursor-pointer select-none"
+                className="text-xs text-[#64748b] dark:text-[#A7B8B0] cursor-pointer select-none"
               >
                 Remember me
               </label>
@@ -146,7 +146,7 @@ const LoginPage = () => {
               onClick={() =>
                 toast.info("Password reset is not available yet.")
               }
-              className="text-xs font-medium text-[#067655] hover:underline"
+              className="text-xs font-medium text-[#067655] dark:text-[#34D399] hover:underline"
             >
               Forgot password?
             </button>
@@ -164,8 +164,8 @@ const LoginPage = () => {
 
         {/* Divider */}
         <div className="relative my-6 flex items-center justify-center">
-          <div className="w-full border-t border-[#e2e8f0]" />
-          <span className="bg-white px-3 text-xs text-[#64748b] shrink-0">
+          <div className="w-full border-t border-[#e2e8f0] dark:border-[#253831]" />
+          <span className="bg-white dark:bg-[#13211C] px-3 text-xs text-[#64748b] dark:text-[#A7B8B0] shrink-0">
             or continue with
           </span>
         </div>
@@ -177,7 +177,7 @@ const LoginPage = () => {
             type="button"
             onClick={() => handleSocialSignIn("google")}
             disabled={!!socialLoading}
-            className="w-full h-11 rounded-lg bg-white hover:bg-[#f8fafc] disabled:opacity-60 border border-[#dde2e7] text-sm font-semibold text-[#1e293b] flex items-center justify-center gap-2.5 transition-colors duration-200 cursor-pointer"
+            className="w-full h-11 rounded-lg bg-white dark:bg-[#13211C] hover:bg-[#f8fafc] dark:hover:bg-[#17261F] disabled:opacity-60 border border-[#dde2e7] dark:border-[#253831] text-sm font-semibold text-[#1e293b] dark:text-[#E9F1ED] flex items-center justify-center gap-2.5 transition-colors duration-200 cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path
@@ -207,7 +207,7 @@ const LoginPage = () => {
             type="button"
             onClick={() => handleSocialSignIn("github")}
             disabled={!!socialLoading}
-            className="w-full h-11 rounded-lg bg-white hover:bg-[#f8fafc] disabled:opacity-60 border border-[#dde2e7] text-sm font-semibold text-[#1e293b] flex items-center justify-center gap-2.5 transition-colors duration-200 cursor-pointer"
+            className="w-full h-11 rounded-lg bg-white dark:bg-[#13211C] hover:bg-[#f8fafc] dark:hover:bg-[#17261F] disabled:opacity-60 border border-[#dde2e7] dark:border-[#253831] text-sm font-semibold text-[#1e293b] dark:text-[#E9F1ED] flex items-center justify-center gap-2.5 transition-colors duration-200 cursor-pointer"
           >
             <svg className="w-4 h-4 fill-[#1e293b]" viewBox="0 0 24 24">
               <path
@@ -223,11 +223,11 @@ const LoginPage = () => {
         </div>
 
         {/* Footer Register Link */}
-        <p className="text-center text-xs sm:text-[13px] text-[#64748b] mt-6">
+        <p className="text-center text-xs sm:text-[13px] text-[#64748b] dark:text-[#A7B8B0] mt-6">
           New to BookNook?{" "}
           <Link
             href="/register"
-            className="font-semibold text-[#067655] hover:underline ml-1"
+            className="font-semibold text-[#067655] dark:text-[#34D399] hover:underline ml-1"
           >
             Create an account
           </Link>
