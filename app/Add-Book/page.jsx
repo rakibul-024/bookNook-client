@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Upload, Link2, X, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -21,16 +22,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { authClient } from "@/lib/auth-client";
+import { getApiError, privateApiFetch } from "@/lib/api-client";
 
 const CATEGORIES = [
   "Fiction",
-  "Non-Fiction",
   "Science",
-  "Technology",
   "History",
-  "Biography",
-  "Self-Development",
-  "Islamic",
   "Kids",
   "Others",
 ];
@@ -48,18 +46,14 @@ const LANGUAGES = [
 
 const AddBookPage = () => {
   const router = useRouter();
-
-  const user = {
-    name: "Maya Chen",
-    email: "maya.chen@email.com",
-  };
+  const { data: session, isPending } = authClient.useSession();
+  const currentUser = session?.user;
 
   const [title, setTitle] = useState("");
   const [author, setAuthor] = useState("");
 
-  // Category & Custom Category states
+  // Category state
   const [category, setCategory] = useState("");
-  const [customCategory, setCustomCategory] = useState("");
 
   // Language & Custom Language states
   const [language, setLanguage] = useState("");
@@ -76,8 +70,13 @@ const AddBookPage = () => {
   const [isDragging, setIsDragging] = useState(false);
 
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+
+  // Protect private route
+  useEffect(() => {
+    if (!isPending && !currentUser?.email) {
+      router.push("/login?callbackUrl=/add-book");
+    }
+  }, [currentUser, isPending, router]);
 
   // Clean neutral focus style without colorful outline
   const cleanInputClass =
@@ -89,14 +88,13 @@ const AddBookPage = () => {
   const handleFileSelect = (file) => {
     if (!file) return;
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
-      setError("Please upload a valid PNG, JPG, or WEBP image.");
+      toast.error("Please upload a valid PNG, JPG, or WEBP image.");
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      setError("Image size must be less than 5 MB.");
+      toast.error("Image size must be less than 5 MB.");
       return;
     }
-    setError("");
     setCoverFile(file);
     setCoverPreview(URL.createObjectURL(file));
   };
@@ -115,11 +113,9 @@ const AddBookPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError("");
-    setSuccess("");
+    if (!currentUser?.email) return;
 
-    const finalCategory =
-      category === "Others" ? customCategory.trim() : category;
+    const finalCategory = category;
     const finalLanguage =
       language === "Others" ? customLanguage.trim() : language;
 
@@ -130,18 +126,35 @@ const AddBookPage = () => {
       !finalLanguage ||
       !description.trim()
     ) {
-      setError("Please fill in all required fields.");
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+
+    if (!Number.isInteger(Number(totalCopies)) || Number(totalCopies) < 1) {
+      toast.error("Total copies must be a whole number greater than zero.");
       return;
     }
 
     if (coverMode === "upload" && !coverFile) {
-      setError("Please upload a book cover image.");
+      toast.error("Please upload a book cover image.");
       return;
     }
 
     if (coverMode === "url" && !imageUrlInput.trim()) {
-      setError("Please provide a valid book cover image URL.");
+      toast.error("Please provide a valid book cover image URL.");
       return;
+    }
+
+    if (coverMode === "url") {
+      try {
+        const imageUrl = new URL(imageUrlInput.trim());
+        if (!["http:", "https:"].includes(imageUrl.protocol)) {
+          throw new Error("Invalid image URL");
+        }
+      } catch {
+        toast.error("Please provide a valid book cover image URL.");
+        return;
+      }
     }
 
     setLoading(true);
@@ -163,7 +176,9 @@ const AddBookPage = () => {
         const imgbbData = await imgbbRes.json();
 
         if (!imgbbData.success) {
-          throw new Error("Image upload failed. Please check your ImgBB API key.");
+          throw new Error(
+            "Image upload failed. Please check your ImgBB API key."
+          );
         }
 
         finalImageUrl = imgbbData.data.display_url;
@@ -179,33 +194,35 @@ const AddBookPage = () => {
         totalCopies: Number(totalCopies) || 1,
         image: finalImageUrl,
         description: description.trim(),
-        userName: user.name,
-        userEmail: user.email,
+        userName: currentUser.name,
+        userEmail: currentUser.email,
       };
 
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-      const res = await fetch(`${apiUrl}/books`, {
+      const res = await privateApiFetch("/books", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
         body: JSON.stringify(newBook),
       });
 
       if (!res.ok) {
-        throw new Error("Failed to save book to the server.");
+        throw new Error(await getApiError(res, "Failed to save book."));
       }
 
-      setSuccess("Book added successfully!");
-      setTimeout(() => {
-        router.push("/books");
-      }, 1000);
+      toast.success("Book added successfully!");
+      router.push("/books");
     } catch (err) {
-      setError(err.message || "Something went wrong.");
+      toast.error(err.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
   };
+
+  if (isPending) {
+    return (
+      <section className="flex min-h-[70vh] items-center justify-center bg-[#F8FAFC]">
+        <Loader2 className="h-6 w-6 animate-spin text-[#047857]" />
+      </section>
+    );
+  }
 
   return (
     <section className="min-h-screen bg-[#F8FAFC] px-4 py-12 sm:px-6 lg:px-8">
@@ -235,19 +252,7 @@ const AddBookPage = () => {
           </CardHeader>
 
           <CardContent>
-            {error && (
-              <div className="mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
-                {error}
-              </div>
-            )}
-
-            {success && (
-              <div className="mb-6 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-[#047857]">
-                {success}
-              </div>
-            )}
-
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} noValidate className="space-y-6">
               {/* Row 1: Book Title & Author */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div className="space-y-1.5">
@@ -289,10 +294,7 @@ const AddBookPage = () => {
                   </Label>
                   <Select
                     value={category}
-                    onValueChange={(val) => {
-                      setCategory(val);
-                      if (val !== "Others") setCustomCategory("");
-                    }}
+                    onValueChange={setCategory}
                   >
                     <SelectTrigger className={cleanSelectTriggerClass}>
                       <SelectValue placeholder="Select a category" />
@@ -306,16 +308,6 @@ const AddBookPage = () => {
                     </SelectContent>
                   </Select>
 
-                  {category === "Others" && (
-                    <Input
-                      type="text"
-                      required
-                      value={customCategory}
-                      onChange={(e) => setCustomCategory(e.target.value)}
-                      placeholder="Write custom category (e.g. Poetry)"
-                      className={cleanInputClass}
-                    />
-                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -382,10 +374,7 @@ const AddBookPage = () => {
                   <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100/80 p-0.5 text-xs">
                     <button
                       type="button"
-                      onClick={() => {
-                        setCoverMode("upload");
-                        setError("");
-                      }}
+                      onClick={() => setCoverMode("upload")}
                       className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors ${
                         coverMode === "upload"
                           ? "bg-white text-[#0F172A] shadow-2xs"
@@ -397,10 +386,7 @@ const AddBookPage = () => {
                     </button>
                     <button
                       type="button"
-                      onClick={() => {
-                        setCoverMode("url");
-                        setError("");
-                      }}
+                      onClick={() => setCoverMode("url")}
                       className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors ${
                         coverMode === "url"
                           ? "bg-white text-[#0F172A] shadow-2xs"
@@ -530,19 +516,19 @@ const AddBookPage = () => {
                 />
               </div>
 
-              {/* Row 6: Contributor Read-only Info */}
+              {/* Row 6: Contributor Info */}
               <div>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label htmlFor="userName" className="text-[#0F172A]">
-                      Your name
+                      Your name <span className="text-rose-500">*</span>
                     </Label>
                     <Input
                       id="userName"
                       type="text"
                       readOnly
-                      value={user.name}
-                      className="h-10 cursor-not-allowed border-slate-200 bg-slate-100/80 text-slate-500 shadow-none focus:outline-none focus-visible:border-slate-200 focus-visible:ring-0"
+                      value={currentUser?.name || ""}
+                      className={`${cleanInputClass} cursor-not-allowed bg-slate-100/80 text-slate-500`}
                     />
                   </div>
 
@@ -554,13 +540,13 @@ const AddBookPage = () => {
                       id="userEmail"
                       type="email"
                       readOnly
-                      value={user.email}
+                      value={currentUser?.email || ""}
                       className="h-10 cursor-not-allowed border-slate-200 bg-slate-100/80 text-slate-500 shadow-none focus:outline-none focus-visible:border-slate-200 focus-visible:ring-0"
                     />
                   </div>
                 </div>
                 <p className="mt-2.5 text-xs text-slate-400">
-                  Your contributor details are filled from your profile.
+                  Contributor details come from your signed-in account.
                 </p>
               </div>
 

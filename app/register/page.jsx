@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 
 const RegisterPage = () => {
@@ -10,25 +11,46 @@ const RegisterPage = () => {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [photoUrl, setPhotoUrl] = useState("");
   const [password, setPassword] = useState("");
   const [agreed, setAgreed] = useState(false);
 
   const [loading, setLoading] = useState(false);
   const [socialLoading, setSocialLoading] = useState(""); // "google" | "github" | ""
-  const [error, setError] = useState("");
 
   // Email & Password Registration (Better Auth -> Saves directly to MongoDB)
   const handleRegister = async (e) => {
     e.preventDefault();
-    setError("");
 
-    if (password.length < 8) {
-      setError("Password must be at least 8 characters long.");
+    if (!name.trim() || !email.trim() || !photoUrl.trim()) {
+      toast.error("Please complete your name, email, and photo URL.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      toast.error("Enter a valid email address.");
+      return;
+    }
+
+    try {
+      const photo = new URL(photoUrl.trim());
+      if (!["http:", "https:"].includes(photo.protocol)) {
+        throw new Error("Invalid photo URL");
+      }
+    } catch {
+      toast.error("Enter a valid photo URL.");
+      return;
+    }
+
+    if (password.length < 6 || !/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
+      toast.error(
+        "Password must be at least 6 characters and include an uppercase and a lowercase letter.",
+      );
       return;
     }
 
     if (!agreed) {
-      setError("Please agree to the Terms of Service and Privacy Policy.");
+      toast.error("Please agree to the Terms of Service and Privacy Policy.");
       return;
     }
 
@@ -39,26 +61,26 @@ const RegisterPage = () => {
         email,
         password,
         name,
-        callbackURL: "/",
+        image: photoUrl.trim(),
+        callbackURL: "/login",
       });
 
       if (authError) {
-        setError(authError.message || "Failed to create account. Try again.");
+        toast.error(authError.message || "Failed to create account. Try again.");
         setLoading(false);
         return;
       }
 
-      router.push("/");
-      router.refresh();
+      toast.success("Account created. Please log in.");
+      router.replace("/login");
     } catch {
-      setError("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
       setLoading(false);
     }
   };
 
   // Social Sign-In (Google & GitHub)
   const handleSocialSignIn = async (provider) => {
-    setError("");
     setSocialLoading(provider);
 
     try {
@@ -67,7 +89,7 @@ const RegisterPage = () => {
         callbackURL: "/",
       });
     } catch {
-      setError(`Failed to sign in with ${provider}. Please try again.`);
+      toast.error(`Failed to sign in with ${provider}. Please try again.`);
       setSocialLoading("");
     }
   };
@@ -85,15 +107,8 @@ const RegisterPage = () => {
           </p>
         </div>
 
-        {/* Error Alert */}
-        {error && (
-          <div className="mb-5 p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs sm:text-sm text-red-600">
-            {error}
-          </div>
-        )}
-
         {/* Registration Form */}
-        <form onSubmit={handleRegister} className="space-y-4">
+        <form onSubmit={handleRegister} noValidate className="space-y-4">
           {/* Full Name */}
           <div>
             <label
@@ -132,6 +147,24 @@ const RegisterPage = () => {
             />
           </div>
 
+          <div>
+            <label
+              htmlFor="photoUrl"
+              className="mb-1.5 block text-xs font-semibold text-[#1e293b] sm:text-[13px]"
+            >
+              Photo URL
+            </label>
+            <input
+              id="photoUrl"
+              type="url"
+              required
+              value={photoUrl}
+              onChange={(e) => setPhotoUrl(e.target.value)}
+              placeholder="https://example.com/photo.jpg"
+              className="h-11 w-full rounded-lg border border-[#dde2e7] bg-white px-3.5 text-sm text-[#12261d] placeholder:text-[#94a3b8] transition-all focus:border-[#067655] focus:outline-none focus:ring-2 focus:ring-[#067655]/15"
+            />
+          </div>
+
           {/* Password */}
           <div>
             <label
@@ -144,14 +177,13 @@ const RegisterPage = () => {
               id="password"
               type="password"
               required
-              minLength={8}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Create a strong password"
               className="w-full h-11 px-3.5 rounded-lg bg-white border border-[#dde2e7] text-sm text-[#12261d] placeholder:text-[#94a3b8] focus:outline-none focus:border-[#067655] focus:ring-2 focus:ring-[#067655]/15 transition-all"
             />
             <p className="text-[11px] text-[#64748b] mt-1.5">
-              Use at least 8 characters.
+              Use 6 or more characters, including uppercase and lowercase letters.
             </p>
           </div>
 

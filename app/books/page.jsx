@@ -2,8 +2,13 @@ import React, { Suspense } from "react";
 import Link from "next/link";
 import { BookOpen, ArrowLeft, ArrowRight, Search, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import LoadingSpinner from "@/components/LoadingSpinner";
 
 const ITEMS_PER_PAGE = 9;
+
+export const metadata = {
+  title: "All Books",
+};
 
 async function BooksList({ searchParams }) {
   const params = await searchParams;
@@ -269,9 +274,7 @@ export default function AllBooksPage({ searchParams }) {
         {/* Suspense boundary for uncached fetch & searchParams */}
         <Suspense
           fallback={
-            <div className="py-16 text-center text-sm text-slate-500">
-              Loading books...
-            </div>
+            <LoadingSpinner label="Loading books..." />
           }
         >
           <BooksList searchParams={searchParams} />

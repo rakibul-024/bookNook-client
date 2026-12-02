@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 
 const LoginPage = () => {
@@ -14,48 +15,58 @@ const LoginPage = () => {
 
   const [loading, setLoading] = useState(false);
   const [socialLoading, setSocialLoading] = useState(""); // "google" | "github" | ""
-  const [error, setError] = useState("");
+
+  const getCallbackUrl = () => {
+    const callbackUrl = new URLSearchParams(window.location.search).get("callbackUrl");
+    return callbackUrl?.startsWith("/") && !callbackUrl.startsWith("//")
+      ? callbackUrl
+      : "/";
+  };
 
   // Email & Password Login (Better Auth)
   const handleLogin = async (e) => {
     e.preventDefault();
-    setError("");
+    if (!email.trim() || !password) {
+      toast.error("Enter your email and password.");
+      return;
+    }
+
     setLoading(true);
+    const callbackURL = getCallbackUrl();
 
     try {
       const { error: authError } = await authClient.signIn.email({
         email,
         password,
         rememberMe,
-        callbackURL: "/",
+        callbackURL,
       });
 
       if (authError) {
-        setError(authError.message || "Invalid email or password.");
+        toast.error(authError.message || "Invalid email or password.");
         setLoading(false);
         return;
       }
 
-      router.push("/");
+      router.replace(callbackURL);
       router.refresh();
     } catch {
-      setError("Something went wrong. Please try again.");
+      toast.error("Something went wrong. Please try again.");
       setLoading(false);
     }
   };
 
   // Social Sign-In (Google & GitHub)
   const handleSocialSignIn = async (provider) => {
-    setError("");
     setSocialLoading(provider);
 
     try {
       await authClient.signIn.social({
         provider,
-        callbackURL: "/",
+        callbackURL: getCallbackUrl(),
       });
     } catch {
-      setError(`Failed to sign in with ${provider}. Please try again.`);
+      toast.error(`Failed to sign in with ${provider}. Please try again.`);
       setSocialLoading("");
     }
   };
@@ -73,15 +84,8 @@ const LoginPage = () => {
           </p>
         </div>
 
-        {/* Error Alert */}
-        {error && (
-          <div className="mb-5 p-3.5 rounded-lg bg-red-50 border border-red-200 text-xs sm:text-sm text-red-600">
-            {error}
-          </div>
-        )}
-
         {/* Login Form */}
-        <form onSubmit={handleLogin} className="space-y-4">
+        <form onSubmit={handleLogin} noValidate className="space-y-4">
           {/* Email Address */}
           <div>
             <label
@@ -121,7 +125,7 @@ const LoginPage = () => {
           </div>
 
           {/* Remember Me & Forgot Password */}
-          <div className="flex items-center pt-1">
+          <div className="flex items-center justify-between pt-1">
             <div className="flex items-center gap-2">
               <input
                 id="remember"
@@ -137,6 +141,15 @@ const LoginPage = () => {
                 Remember me
               </label>
             </div>
+            <button
+              type="button"
+              onClick={() =>
+                toast.info("Password reset is not available yet.")
+              }
+              className="text-xs font-medium text-[#067655] hover:underline"
+            >
+              Forgot password?
+            </button>
           </div>
 
           {/* Primary Submit Button */}

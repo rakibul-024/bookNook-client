@@ -6,16 +6,15 @@ import { useRouter } from "next/navigation";
 import {
   BookOpen,
   Calendar,
-  CheckCircle2,
   Clock,
   Loader2,
   RotateCcw,
-  ArrowUpRight,
 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
+import { getApiError, privateApiFetch } from "@/lib/api-client";
 
-// Calculate remaining days until returnDate
 function getDueStatus(returnDate) {
   if (!returnDate) return null;
 
@@ -56,59 +55,44 @@ export default function MyBorrowsPage() {
   const [borrows, setBorrows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [returningId, setReturningId] = useState(null);
-  const [filter, setFilter] = useState("all"); // "all" | "active" | "returned"
-
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
   useEffect(() => {
     if (isPending) return;
 
     if (!currentUser?.email) {
-      router.push("/login");
+      router.push("/login?callbackUrl=/my-borrows");
       return;
     }
 
     const fetchBorrows = async () => {
       try {
-        const res = await fetch(
-          `${apiUrl}/borrows?email=${encodeURIComponent(currentUser.email)}`
+        const res = await privateApiFetch(
+          `/borrows?email=${encodeURIComponent(currentUser.email)}`,
         );
-        if (res.ok) {
-          const data = await res.json();
-          setBorrows(data);
-        }
+        if (!res.ok) throw new Error(await getApiError(res, "Failed to fetch borrowed books."));
+        setBorrows(await res.json());
       } catch (error) {
-        console.error("Failed to fetch borrowed books:", error);
+        toast.error(error.message || "Failed to fetch borrowed books.");
       } finally {
         setLoading(false);
       }
     };
 
     fetchBorrows();
-  }, [currentUser, isPending, router, apiUrl]);
+  }, [currentUser, isPending, router]);
 
-  const handleReturn = async (borrowId) => {
+  const handleReturn = async (borrowId, bookTitle) => {
     setReturningId(borrowId);
     try {
-      const res = await fetch(`${apiUrl}/borrows/return/${borrowId}`, {
-        method: "PATCH",
+      const res = await privateApiFetch(`/borrows/${borrowId}`, {
+        method: "DELETE",
       });
 
-      if (res.ok) {
-        setBorrows((prev) =>
-          prev.map((item) =>
-            item._id === borrowId
-              ? {
-                  ...item,
-                  status: "returned",
-                  returnedAt: new Date().toISOString(),
-                }
-              : item
-          )
-        );
-      }
+      if (!res.ok) throw new Error(await getApiError(res, "Failed to return book."));
+      setBorrows((prev) => prev.filter((item) => item._id !== borrowId));
+      toast.success(`"${bookTitle}" returned successfully!`);
     } catch (error) {
-      console.error("Failed to return book:", error);
+      toast.error(error.message || "Failed to return book.");
     } finally {
       setReturningId(null);
     }
@@ -116,22 +100,14 @@ export default function MyBorrowsPage() {
 
   if (isPending || loading) {
     return (
-      <section className="min-h-screen bg-[#F8FAFC] px-4 py-20 text-center text-sm text-slate-500">
-        Loading your borrowed books...
+      <section className="flex min-h-[70vh] items-center justify-center bg-[#F8FAFC]">
+        <Loader2 className="h-6 w-6 animate-spin text-[#047857]" />
       </section>
     );
   }
 
-  // Stats & Filtered List
   const totalCount = borrows.length;
-  const activeCount = borrows.filter((b) => b.status !== "returned").length;
-  const returnedCount = borrows.filter((b) => b.status === "returned").length;
-
-  const filteredBorrows = borrows.filter((item) => {
-    if (filter === "active") return item.status !== "returned";
-    if (filter === "returned") return item.status === "returned";
-    return true;
-  });
+  const activeCount = borrows.length;
 
   return (
     <section className="min-h-screen bg-[#F8FAFC] px-4 py-10 sm:px-6 lg:px-8">
@@ -162,7 +138,7 @@ export default function MyBorrowsPage() {
 
         {/* Mini Reading Summary Stats */}
         {totalCount > 0 && (
-          <div className="mb-6 grid grid-cols-3 gap-3 sm:gap-4">
+          <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4">
             <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-2xs">
               <p className="text-[11px] font-medium text-slate-400">
                 Total Borrowed
@@ -179,36 +155,6 @@ export default function MyBorrowsPage() {
                 {activeCount}
               </p>
             </div>
-            <div className="rounded-xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-2xs">
-              <p className="text-[11px] font-medium text-slate-400">Returned</p>
-              <p className="mt-1 font-serif text-2xl text-slate-600">
-                {returnedCount}
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Filter Tabs */}
-        {totalCount > 0 && (
-          <div className="mb-6 flex items-center gap-2">
-            {[
-              { id: "all", label: `All (${totalCount})` },
-              { id: "active", label: `Active (${activeCount})` },
-              { id: "returned", label: `Returned (${returnedCount})` },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setFilter(tab.id)}
-                className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
-                  filter === tab.id
-                    ? "bg-[#047857] text-white"
-                    : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0F172A]"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
           </div>
         )}
 
@@ -230,145 +176,114 @@ export default function MyBorrowsPage() {
               </Button>
             </Link>
           </div>
-        ) : filteredBorrows.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200/80 bg-white px-6 py-12 text-center text-xs text-slate-500">
-            No books found under this filter.
-          </div>
         ) : (
-          /* Borrowed Books List */
-          <div className="space-y-4">
-            {filteredBorrows.map((item) => {
-              const isReturned = item.status === "returned";
-              const dueStatus = !isReturned
-                ? getDueStatus(item.returnDate)
-                : null;
+          <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
+            <table className="w-full min-w-[760px] border-collapse text-left">
+              <thead className="border-b border-slate-200 bg-slate-50/80">
+                <tr className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th scope="col" className="px-5 py-4">Book</th>
+                  <th scope="col" className="px-5 py-4">Borrow Date</th>
+                  <th scope="col" className="px-5 py-4">Return Date</th>
+                  <th scope="col" className="px-5 py-4">Status</th>
+                  <th scope="col" className="px-5 py-4 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {borrows.map((item) => {
+                  const dueStatus = getDueStatus(item.returnDate);
 
-              const borrowedDate = item.borrowedAt
-                ? new Date(item.borrowedAt).toLocaleDateString("en-GB", {
+                  const borrowedDate = item.borrowedAt
+                    ? new Date(item.borrowedAt).toLocaleDateString("en-GB", {
                     day: "numeric",
                     month: "short",
                     year: "numeric",
                   })
-                : "N/A";
+                    : "N/A";
 
-              const dueDate = item.returnDate
-                ? new Date(item.returnDate).toLocaleDateString("en-GB", {
+                  const dueDate = item.returnDate
+                    ? new Date(item.returnDate).toLocaleDateString("en-GB", {
                     day: "numeric",
                     month: "short",
                     year: "numeric",
                   })
-                : "N/A";
+                    : "N/A";
 
-              return (
-                <article
-                  key={item._id}
-                  className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-2xs transition-colors sm:flex-row sm:items-center"
-                >
-                  {/* Left: Book Cover & Info */}
-                  <div className="flex items-start gap-4">
-                    <Link
-                      href={`/books/${item.bookId}`}
-                      className="h-24 w-16 shrink-0 overflow-hidden rounded-md bg-slate-100 shadow-xs"
-                    >
-                      <img
-                        src={
-                          item.bookImage ||
-                          "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400"
-                        }
-                        alt={item.bookTitle}
-                        className="h-full w-full object-cover"
-                      />
-                    </Link>
-
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        {item.category && (
-                          <span className="rounded bg-amber-50 px-2 py-0.5 text-[11px] font-medium text-amber-800">
-                            {item.category}
-                          </span>
-                        )}
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                            isReturned
-                              ? "bg-slate-100 text-slate-600"
-                              : "bg-emerald-50 text-[#047857]"
-                          }`}
-                        >
-                          {isReturned ? (
-                            <>
-                              <CheckCircle2 className="h-3 w-3" />
-                              Returned
-                            </>
-                          ) : (
-                            "Borrowed"
-                          )}
+                  return (
+                    <tr key={item._id} className="align-middle">
+                      <td className="px-5 py-4">
+                        <div className="flex items-center gap-3">
+                          <Link
+                            href={`/books/${item.bookId}`}
+                            className="h-16 w-12 shrink-0 overflow-hidden rounded bg-slate-100"
+                          >
+                            <img
+                              src={
+                                item.bookImage ||
+                                "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400"
+                              }
+                              alt={item.bookTitle}
+                              className="h-full w-full object-cover"
+                            />
+                          </Link>
+                          <div className="min-w-0">
+                            <Link
+                              href={`/books/${item.bookId}`}
+                              className="line-clamp-1 text-sm font-semibold text-[#0F172A] hover:text-[#047857]"
+                            >
+                              {item.bookTitle}
+                            </Link>
+                            <p className="mt-1 line-clamp-1 text-xs text-slate-500">
+                              by {item.author || "Unknown Author"}
+                            </p>
+                            {item.category && (
+                              <span className="mt-1 inline-block text-[10px] font-medium text-[#047857]">
+                                {item.category}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                        <span className="inline-flex items-center gap-2">
+                          <Calendar className="h-4 w-4 text-slate-400" />
+                          {borrowedDate}
                         </span>
-
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4 text-sm text-slate-600">
+                        {dueDate}
+                      </td>
+                      <td className="px-5 py-4">
                         {dueStatus && (
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${dueStatus.style}`}
+                            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-medium ${dueStatus.style}`}
                           >
-                            <Clock className="h-3 w-3" />
+                            <Clock className="h-3.5 w-3.5" />
                             {dueStatus.label}
                           </span>
                         )}
-                      </div>
-
-                      <Link href={`/books/${item.bookId}`}>
-                        <h3 className="mt-1.5 font-serif text-lg font-medium text-[#0F172A] hover:text-[#047857]">
-                          {item.bookTitle}
-                        </h3>
-                      </Link>
-                      <p className="text-xs text-slate-500">
-                        by {item.author || "Unknown Author"}
-                      </p>
-
-                      <div className="mt-2.5 flex flex-wrap items-center gap-4 text-[11px] text-slate-400">
-                        <span className="inline-flex items-center gap-1">
-                          <Calendar className="h-3.5 w-3.5" />
-                          Borrowed: {borrowedDate}
-                        </span>
-                        <span>Return by: {dueDate}</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right: Return or Borrow Again Action */}
-                  <div className="shrink-0 sm:text-right">
-                    {isReturned ? (
-                      <Link href={`/books/${item.bookId}`}>
+                      </td>
+                      <td className="px-5 py-4 text-right">
                         <Button
                           type="button"
-                          variant="outline"
-                          className="h-10 w-full gap-1.5 rounded-xl border-slate-200 px-4 text-xs font-semibold text-[#0F172A] hover:border-[#047857] hover:text-[#047857] sm:w-auto"
+                          disabled={returningId === item._id}
+                          onClick={() => handleReturn(item._id, item.bookTitle)}
+                          className="h-9 gap-1.5 whitespace-nowrap rounded-lg bg-[#047857] px-4 text-xs font-semibold text-white hover:bg-[#065F46]"
                         >
-                          <span>Borrow Again</span>
-                          <ArrowUpRight className="h-3.5 w-3.5" />
-                        </Button>
-                      </Link>
-                    ) : (
-                      <Button
-                        type="button"
-                        disabled={returningId === item._id}
-                        onClick={() => handleReturn(item._id)}
-                        className="h-10 w-full gap-1.5 rounded-xl bg-[#047857] px-5 text-xs font-semibold text-white hover:bg-[#065F46] sm:w-auto"
-                      >
-                        {returningId === item._id ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          <RotateCcw className="h-3.5 w-3.5" />
-                        )}
-                        <span>
+                          {returningId === item._id ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <RotateCcw className="h-3.5 w-3.5" />
+                          )}
                           {returningId === item._id
                             ? "Returning..."
                             : "Return Book"}
-                        </span>
-                      </Button>
-                    )}
-                  </div>
-                </article>
-              );
-            })}
+                        </Button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         )}
       </div>

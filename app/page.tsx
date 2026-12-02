@@ -2,10 +2,14 @@ import React, { Suspense } from "react";
 import { connection } from "next/server";
 import FeaturedBooks from "../components/FeaturedBooks";
 import BannerPage from "../components/BannerPage";
-import NewsletterScetion from "../components/NewsletterSection";
+import NewsletterSection from "../components/NewsletterSection";
 import ReviewsPage from "../components/reviewsPage";
 import WhyChooseSection from "../components/WhyChooseSection";
+import LoadingSpinner from "@/components/LoadingSpinner";
 
+export const metadata = {
+  title: "Home",
+};
 
 async function FeaturedBooksSection() {
   await connection();
@@ -14,7 +18,7 @@ async function FeaturedBooksSection() {
 
   try {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-    const res = await fetch(`${apiUrl}/books`, { cache: "no-store" });
+    const res = await fetch(`${apiUrl}/books?limit=6`, { cache: "no-store" });
     if (res.ok) {
       books = await res.json();
     }
@@ -30,16 +34,14 @@ export default function Home() {
     <main>
       <Suspense
         fallback={
-          <div className="py-16 text-center text-sm text-slate-400">
-            Loading featured books...
-          </div>
+          <LoadingSpinner label="Loading featured books..." />
         }
       >
         <BannerPage></BannerPage>
         <FeaturedBooksSection />
         <WhyChooseSection></WhyChooseSection>
         <ReviewsPage></ReviewsPage>
-        <NewsletterScetion></NewsletterScetion>
+        <NewsletterSection></NewsletterSection>
       </Suspense>
     </main>
   );

@@ -4,6 +4,7 @@ import "./globals.css";
 import { Suspense } from "react";
 import FooterPage from "@/components/FooterPage";
 import NavbarPage from "@/components/NavbarPage";
+import { Toaster } from "@/components/ui/sonner";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -18,7 +19,10 @@ const lora = Lora({
 });
 
 export const metadata: Metadata = {
-  title: "BookNook — Community Library",
+  title: {
+    default: "BookNook | Home",
+    template: "BookNook | %s",
+  },
   description: "Browse, share, and borrow books from your community library.",
 };
 
@@ -34,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <main>{children}</main>
         <FooterPage></FooterPage>
+        <Toaster position="top-right" richColors />
       </body>
     </html>
   );

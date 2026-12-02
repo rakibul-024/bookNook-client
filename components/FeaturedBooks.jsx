@@ -71,7 +71,7 @@ export default function FeaturedBooks({ books = [] }) {
               variant="outline"
               className="h-10 gap-2 rounded-lg border-[#047857] px-5 text-xs font-semibold uppercase tracking-wider text-[#047857] hover:bg-[#047857] hover:text-white"
             >
-              <span>All Books</span>
+              <span>See All Books</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </Link>

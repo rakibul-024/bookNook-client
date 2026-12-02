@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
+  Camera,
   Check,
   Edit3,
+  ImagePlus,
   LoaderCircle,
   LogOut,
   Mail,
@@ -17,34 +19,78 @@ import {
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 
 export default function ProfilePage() {
   const router = useRouter();
+  const fileInputRef = useRef(null);
   const { data: session, isPending, error, refetch } = authClient.useSession();
   const user = session?.user;
 
   const [isEditing, setIsEditing] = useState(false);
   const [editedName, setEditedName] = useState("");
+  const [editedImage, setEditedImage] = useState("");
   const [saving, setSaving] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   useEffect(() => {
     if (!isPending && !error && !user) {
-      router.replace("/login");
+      router.replace("/login?callbackUrl=/profile");
     }
   }, [error, isPending, router, user]);
 
-  const handleSaveName = async (e) => {
+  useEffect(() => {
+    if (error) toast.error(error.message || "Failed to load your profile.");
+  }, [error]);
+
+  // Convert local file to Base64 data URL (max 1MB)
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (file.size > 1024 * 1024) {
+      toast.error("Please select an image smaller than 1MB or use an image URL.");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      if (typeof reader.result === "string") {
+        setEditedImage(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleSaveProfile = async (e) => {
     e.preventDefault();
-    if (!editedName.trim() || editedName.trim() === user?.name) {
+
+    const cleanName = editedName.trim() || user?.name || "";
+    const cleanImage = editedImage.trim();
+
+    if (cleanName === (user?.name || "") && cleanImage === (user?.image || "")) {
       setIsEditing(false);
       return;
     }
+
     try {
       setSaving(true);
-      await authClient.updateUser({ name: editedName.trim() });
+      const { error: updateError } = await authClient.updateUser({
+        name: cleanName,
+        image: cleanImage || undefined,
+      });
+
+      if (updateError) {
+        toast.error(updateError.message || "Failed to update profile.");
+        return;
+      }
+
       await refetch();
+      router.refresh();
       setIsEditing(false);
+      toast.success("Profile updated successfully.");
+    } catch {
+      toast.error("Could not update profile. Try a shorter image URL.");
     } finally {
       setSaving(false);
     }
@@ -52,9 +98,19 @@ export default function ProfilePage() {
 
   const handleLogout = async () => {
     setLoggingOut(true);
-    await authClient.signOut();
-    router.replace("/login");
-    router.refresh();
+    try {
+      const { error: logoutError } = await authClient.signOut();
+      if (logoutError) {
+        toast.error(logoutError.message || "Unable to log out. Please try again.");
+        return;
+      }
+      router.replace("/login");
+      router.refresh();
+    } catch {
+      toast.error("Unable to log out. Please try again.");
+    } finally {
+      setLoggingOut(false);
+    }
   };
 
   if (isPending || (!user && !error)) {
@@ -99,16 +155,15 @@ export default function ProfilePage() {
       .join("")
       .toUpperCase() || "U";
 
+  const displayImage = isEditing ? editedImage || undefined : user?.image || undefined;
+
   return (
     <section className="min-h-[calc(100vh-64px)] bg-[#f7f8f6] px-4 py-14 sm:px-6 sm:py-20">
       <div className="mx-auto max-w-3xl">
         {/* Top Page Title */}
         <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#067655]">
-             
-            </p>
-            <h1 className="mt-2 font-serif text-3xl tracking-tight text-[#132a20] sm:text-4xl">
+            <h1 className="font-serif text-3xl tracking-tight text-[#132a20] sm:text-4xl">
               My Profile
             </h1>
             <p className="mt-1.5 text-sm text-[#5c6b64]">
@@ -127,7 +182,7 @@ export default function ProfilePage() {
 
         {/* Main Profile Card */}
         <div className="overflow-hidden rounded-3xl border border-[#e3e7e4] bg-white shadow-xs">
-          {/* Taller Forest Green Cover Strip */}
+          {/* Forest Green Cover Strip */}
           <div className="relative h-44 bg-gradient-to-r from-[#132a20] via-[#18392b] to-[#067655] sm:h-52">
             <div
               className="absolute inset-0 bg-cover bg-center opacity-20 mix-blend-luminosity"
@@ -141,16 +196,39 @@ export default function ProfilePage() {
           <div className="px-6 pb-10 sm:px-10 sm:pb-12">
             <div className="-mt-14 flex flex-col items-center justify-between gap-5 sm:-mt-16 sm:flex-row sm:items-start">
               <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:gap-5 sm:text-left">
-                <Avatar className="h-28 w-28 shrink-0 border-4 border-white shadow-sm sm:h-32 sm:w-32">
-                  <AvatarImage
-                    src={user?.image || undefined}
-                    alt={user?.name || "User"}
-                    className="object-cover"
-                  />
-                  <AvatarFallback className="bg-[#e3eee8] text-3xl font-semibold text-[#132a20]">
-                    {initials}
-                  </AvatarFallback>
-                </Avatar>
+                {/* Avatar with Camera Overlay in Edit Mode */}
+                <div className="relative shrink-0">
+                  <Avatar className="h-28 w-28 border-4 border-white shadow-sm sm:h-32 sm:w-32">
+                    <AvatarImage
+                      src={displayImage}
+                      alt={user?.name || "User"}
+                      className="object-cover"
+                    />
+                    <AvatarFallback className="bg-[#e3eee8] text-3xl font-semibold text-[#132a20]">
+                      {initials}
+                    </AvatarFallback>
+                  </Avatar>
+
+                  {isEditing && (
+                    <>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleFileChange}
+                        className="hidden"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        title="Choose photo from device"
+                        className="absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full border-2 border-white bg-[#067655] text-white shadow-sm transition-colors hover:bg-[#056045] cursor-pointer"
+                      >
+                        <Camera className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                </div>
 
                 <div className="pt-2 sm:pt-20">
                   <div className="flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
@@ -173,12 +251,13 @@ export default function ProfilePage() {
                     type="button"
                     onClick={() => {
                       setEditedName(user?.name || "");
+                      setEditedImage(user?.image || "");
                       setIsEditing(true);
                     }}
                     className="inline-flex items-center gap-1.5 rounded-xl border border-[#dce2de] bg-[#f8faf9] px-4 py-2 text-xs font-semibold text-[#132a20] transition-colors hover:bg-[#eef3f0] cursor-pointer"
                   >
                     <Edit3 className="h-3.5 w-3.5 text-[#067655]" />
-                    Edit name
+                    Edit profile
                   </button>
                 ) : (
                   <div className="flex items-center gap-2">
@@ -187,6 +266,7 @@ export default function ProfilePage() {
                       onClick={() => {
                         setIsEditing(false);
                         setEditedName(user?.name || "");
+                        setEditedImage(user?.image || "");
                       }}
                       className="inline-flex items-center gap-1 rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer"
                     >
@@ -195,7 +275,7 @@ export default function ProfilePage() {
                     </button>
                     <button
                       type="button"
-                      onClick={handleSaveName}
+                      onClick={handleSaveProfile}
                       disabled={saving}
                       className="inline-flex items-center gap-1 rounded-xl bg-[#067655] px-4 py-2 text-xs font-semibold text-white hover:bg-[#056045] disabled:opacity-60 cursor-pointer"
                     >
@@ -224,6 +304,7 @@ export default function ProfilePage() {
                     type="text"
                     value={editedName}
                     onChange={(e) => setEditedName(e.target.value)}
+                    placeholder="Enter your name"
                     className="mt-3 h-10 w-full rounded-lg border border-[#067655] bg-white px-3 text-sm font-medium text-[#132a20] focus:outline-none focus:ring-2 focus:ring-[#067655]/15"
                   />
                 ) : (
@@ -244,6 +325,38 @@ export default function ProfilePage() {
                   {user?.email || "Not provided"}
                 </p>
               </div>
+
+              {/* Profile Photo URL / Upload Box (Visible when editing) */}
+              {isEditing && (
+                <div className="rounded-2xl border border-[#e6eae7] bg-[#fbfcfb] p-6 sm:col-span-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2 text-[#52766d]">
+                      <ImagePlus className="h-4 w-4" />
+                      <p className="text-xs font-semibold uppercase tracking-wider">
+                        Profile picture URL or upload
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="text-xs font-semibold text-[#067655] hover:underline cursor-pointer"
+                    >
+                      Upload from device
+                    </button>
+                  </div>
+
+                  <input
+                    type="url"
+                    value={editedImage}
+                    onChange={(e) => setEditedImage(e.target.value)}
+                    placeholder="https://example.com/photo.jpg"
+                    className="mt-3 h-10 w-full rounded-lg border border-[#067655] bg-white px-3 text-sm text-[#132a20] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#067655]/15"
+                  />
+                  <p className="mt-1.5 text-[11px] text-[#64736c]">
+                    Paste an image link or click the camera icon / &ldquo;Upload from device&rdquo; (max 1MB).
+                  </p>
+                </div>
+              )}
             </div>
 
             {/* Bottom Quick Actions Bar */}

@@ -1,16 +1,24 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { Button } from "@/components/ui/button";
+import { notFound, redirect } from "next/navigation";
+import { getTokenFromServer } from "@/lib/get-token-server";
 import BorrowBookModal from "@/components/BorrowBookModal";
+import LoadingSpinner from "@/components/LoadingSpinner";
 
 async function BookDetailsContent({ params }) {
   const { id } = await params;
+  const token = await getTokenFromServer();
+  if (!token) {
+    redirect(`/login?callbackUrl=${encodeURIComponent(`/books/${id}`)}`);
+  }
 
   let book = null;
   try {
     const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-    const res = await fetch(`${apiUrl}/books/${id}`, { cache: "no-store" });
+    const res = await fetch(`${apiUrl}/books/${id}`, {
+      headers: { Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    });
     if (res.ok) {
       book = await res.json();
     }
@@ -172,14 +180,29 @@ async function BookDetailsContent({ params }) {
   );
 }
 
+export async function generateMetadata({ params }) {
+  const { id } = await params;
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
+  try {
+    const res = await fetch(`${apiUrl}/books/${id}`, { cache: "no-store" });
+    if (res.ok) {
+      const book = await res.json();
+      return { title: book.title || book.bookName || "Book Details" };
+    }
+  } catch (error) {
+    console.error("Failed to load book title:", error);
+  }
+
+  return { title: "Book Details" };
+}
+
 export default function BookDetailsPage({ params }) {
   return (
     <section className="min-h-screen bg-[#F8FAFC] px-4 py-10 sm:px-6 lg:px-8">
       <Suspense
         fallback={
-          <div className="py-24 text-center text-sm text-slate-500">
-            Loading book details...
-          </div>
+          <LoadingSpinner label="Loading book details..." />
         }
       >
         <BookDetailsContent params={params} />

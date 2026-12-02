@@ -16,7 +16,7 @@ const NewsletterSection = () => {
 
   return (
     <section className="w-full bg-white border-t border-[#e5e7e7]">
-      <div className="section-container py-16 md:py-20">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8 lg:px-12 py-16 md:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Content Column */}
           <div className="lg:col-span-6 flex flex-col items-start">

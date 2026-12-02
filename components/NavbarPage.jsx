@@ -7,6 +7,7 @@ import { BookOpen, ChevronDown, LogOut, Menu, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { authClient } from "@/lib/auth-client";
+import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -41,23 +42,20 @@ export default function Navbar() {
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user ?? null;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [logoutError, setLogoutError] = useState("");
   const isLoggedIn = Boolean(user);
   const links = isLoggedIn ? [...PUBLIC_LINKS, ...PRIVATE_LINKS] : PUBLIC_LINKS;
 
   const handleLogout = async () => {
-    setLogoutError("");
-
     try {
       const { error } = await authClient.signOut();
       if (error) {
-        setLogoutError(error.message || "Unable to log out. Please try again.");
+        toast.error(error.message || "Unable to log out. Please try again.");
         return;
       }
 
       router.refresh();
     } catch (error) {
-      setLogoutError(
+      toast.error(
         error instanceof Error
           ? error.message
           : "Unable to log out. Please try again.",
@@ -270,14 +268,6 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-      {logoutError ? (
-        <p
-          role="alert"
-          className="mx-auto max-w-7xl px-4 pb-2 text-right text-xs text-rose-600 sm:px-6 lg:px-8"
-        >
-          {logoutError}
-        </p>
-      ) : null}
     </header>
   );
 }

@@ -2,11 +2,13 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { X, Loader2, CheckCircle2 } from "lucide-react";
+import { X, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
+import { getApiError, privateApiFetch } from "@/lib/api-client";
 
 export default function BorrowBookModal({ book, availableCopies }) {
   const router = useRouter();
@@ -15,8 +17,6 @@ export default function BorrowBookModal({ book, availableCopies }) {
 
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
   const [borrowerName, setBorrowerName] = useState("");
 
   // Default return date: 14 days from today
@@ -29,7 +29,7 @@ export default function BorrowBookModal({ book, availableCopies }) {
 
   const handleOpenModal = () => {
     if (!currentUser) {
-      router.push("/login");
+      router.push(`/login?callbackUrl=${encodeURIComponent(`/books/${book._id}`)}`);
       return;
     }
     setBorrowerName(currentUser.name || "");
@@ -40,40 +40,46 @@ export default function BorrowBookModal({ book, availableCopies }) {
     e.preventDefault();
     if (!currentUser) return;
 
-    setError("");
-    setSuccess("");
+    const today = new Date().toISOString().slice(0, 10);
+    const maxReturnDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(returnDate) ||
+      returnDate < today ||
+      returnDate > maxReturnDate
+    ) {
+      toast.error("Choose a return date within the next 14 days.");
+      return;
+    }
+
     setLoading(true);
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
-      const res = await fetch(`${apiUrl}/borrows`, {
+      const res = await privateApiFetch("/borrows", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           bookId: book._id,
           bookTitle: title,
           bookImage: book.image,
           author: book.author,
           category: book.category,
-          borrowerName: borrowerName.trim() || currentUser.name,
+          borrowerName: currentUser.name,
           borrowerEmail: currentUser.email,
           returnDate,
         }),
       });
 
-      const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.message || "Could not borrow this book.");
+        throw new Error(await getApiError(res, "Could not borrow this book."));
       }
 
-      setSuccess("Book borrowed! Check 'My Borrows' anytime.");
+      toast.success("Book borrowed! Check My Borrows anytime.");
       router.refresh();
-      setTimeout(() => {
-        setOpen(false);
-        setSuccess("");
-      }, 1200);
+      setOpen(false);
     } catch (err) {
-      setError(err.message || "Something went wrong.");
+      toast.error(err.message || "Something went wrong.");
     } finally {
       setLoading(false);
     }
@@ -87,7 +93,7 @@ export default function BorrowBookModal({ book, availableCopies }) {
         onClick={handleOpenModal}
         className="h-12 w-full rounded-xl bg-[#047857] text-sm font-semibold text-white shadow-none transition-colors hover:bg-[#065F46] disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500"
       >
-        {isAvailable ? "Borrow This Book" : "Currently Unavailable"}
+        {isAvailable ? "Borrow This Book" : "Not Available"}
       </Button>
 
       {open && (
@@ -111,20 +117,7 @@ export default function BorrowBookModal({ book, availableCopies }) {
               </button>
             </div>
 
-            {error && (
-              <div className="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
-                {error}
-              </div>
-            )}
-
-            {success && (
-              <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-[#047857]">
-                <CheckCircle2 className="h-4 w-4 shrink-0" />
-                <span>{success}</span>
-              </div>
-            )}
-
-            <form onSubmit={handleBorrow} className="mt-5 space-y-4">
+            <form onSubmit={handleBorrow} noValidate className="mt-5 space-y-4">
               <div className="space-y-1.5">
                 <Label htmlFor="borrowerName" className="text-xs text-[#0F172A]">
                   Borrower Name
@@ -132,11 +125,9 @@ export default function BorrowBookModal({ book, availableCopies }) {
                 <Input
                   id="borrowerName"
                   type="text"
-                  required
+                  readOnly
                   value={borrowerName}
-                  onChange={(e) => setBorrowerName(e.target.value)}
-                  placeholder="Enter your name"
-                  className="h-10 border-slate-200 text-xs text-[#0F172A] focus-visible:border-slate-400 focus-visible:ring-0"
+                  className="h-10 border-slate-200 bg-slate-50 text-xs text-slate-600 focus-visible:border-slate-400 focus-visible:ring-0"
                 />
               </div>
 
