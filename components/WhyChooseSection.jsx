@@ -75,12 +75,12 @@ const WhyChooseSection = () => {
   return (
     <section
       id="how-it-works"
-      className="w-full border-t border-[#e2e5e5] bg-[#f3f4f4] py-20 dark:border-[#253831] dark:bg-[#0E1A16] md:py-24"
+      className="w-full border-t border-[#e2e8e4] bg-[#F8FAFC] py-20 dark:border-[#253831] dark:bg-[#0B1412] md:py-24"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Centered Header */}
         <div className="max-w-xl mx-auto text-center mb-14">
-          <span className="block text-[11px] font-bold tracking-[0.15em] uppercase text-[#067655] dark:text-[#34D399] mb-3">
+          <span className="block text-[11px] font-bold tracking-[0.15em] uppercase text-[#047857] dark:text-[#34D399] mb-3">
             WHY CHOOSE BOOKNOOK
           </span>
           <h2 className="font-[family-name:var(--font-fraunces)] text-3xl sm:text-4xl lg:text-[42px] font-normal leading-[1.15] tracking-tight text-[#12261d] dark:text-[#E9F1ED]">
@@ -93,10 +93,10 @@ const WhyChooseSection = () => {
           {FEATURES.map((item) => (
             <div
               key={item.id}
-              className="group rounded-2xl border border-[#e2e5e5] bg-white p-8 shadow-sm transition-all duration-300 hover:border-[#cde0d7] hover:shadow-md dark:border-[#253831] dark:bg-[#13211C] dark:hover:border-[#2E5244] dark:hover:bg-[#17261F] sm:p-9"
+              className="group rounded-2xl border border-[#e2e8e4] bg-white p-8 shadow-sm transition-all duration-300 hover:border-[#b7d0c2] hover:shadow-md dark:border-[#253831] dark:bg-[#13211C] dark:hover:border-[#2E5244] dark:hover:bg-[#17261F] sm:p-9"
             >
               {/* Clean Icon Circle */}
-              <div className="w-12 h-12 rounded-full bg-[#e3f1eb] dark:bg-[#1E3A2E] text-[#067655] dark:text-[#34D399] flex items-center justify-center mb-6 group-hover:bg-[#067655] group-hover:text-white transition-colors duration-300">
+              <div className="w-12 h-12 rounded-full bg-[#e6f3ee] dark:bg-[#1E3A2E] text-[#047857] dark:text-[#34D399] flex items-center justify-center mb-6 group-hover:bg-[#047857] group-hover:text-white transition-colors duration-300">
                 {item.icon}
               </div>
 
