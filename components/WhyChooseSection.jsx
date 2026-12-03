@@ -7,7 +7,7 @@ const FEATURES = [
     id: 1,
     title: "Borrow at zero cost",
     description:
-      "Browse books shared by readers in your community and borrow any available copy for up to 21 days completely free.",
+      "Browse books shared by readers in your community and borrow any available copy for up to 14 days completely free.",
     icon: (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -75,7 +75,7 @@ const WhyChooseSection = () => {
   return (
     <section
       id="how-it-works"
-      className=" w-full bg-white dark:bg-[#13211C] py-20 md:py-24 border-t border-[#eceeed] dark:border-[#253831]"
+      className="w-full border-t border-[#e2e5e5] bg-[#f3f4f4] py-20 dark:border-[#253831] dark:bg-[#0E1A16] md:py-24"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Centered Header */}
@@ -93,7 +93,7 @@ const WhyChooseSection = () => {
           {FEATURES.map((item) => (
             <div
               key={item.id}
-              className="group rounded-2xl bg-[#f6f8f7] dark:bg-[#13211C] border border-transparent hover:border-[#cde0d7] dark:hover:border-[#2E5244] hover:bg-white dark:hover:bg-[#13211C] hover:shadow-lg transition-all duration-300 p-8 sm:p-9"
+              className="group rounded-2xl border border-[#e2e5e5] bg-white p-8 shadow-sm transition-all duration-300 hover:border-[#cde0d7] hover:shadow-md dark:border-[#253831] dark:bg-[#13211C] dark:hover:border-[#2E5244] dark:hover:bg-[#17261F] sm:p-9"
             >
               {/* Clean Icon Circle */}
               <div className="w-12 h-12 rounded-full bg-[#e3f1eb] dark:bg-[#1E3A2E] text-[#067655] dark:text-[#34D399] flex items-center justify-center mb-6 group-hover:bg-[#067655] group-hover:text-white transition-colors duration-300">

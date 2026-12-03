@@ -35,18 +35,14 @@ async function FeaturedBooksSection() {
 
 export default function Home() {
   return (
-    <main>
-      <Suspense
-        fallback={
-          <LoadingSpinner label="Loading featured books..." />
-        }
-      >
-        <BannerPage></BannerPage>
-        <FeaturedBooksSection />
-        <WhyChooseSection></WhyChooseSection>
-        <ReviewsPage></ReviewsPage>
-        <NewsletterSection></NewsletterSection>
-      </Suspense>
-    </main>
+    <Suspense
+      fallback={<LoadingSpinner label="Loading featured books..." />}
+    >
+      <BannerPage />
+      <FeaturedBooksSection />
+      <WhyChooseSection></WhyChooseSection>
+      <ReviewsPage></ReviewsPage>
+      <NewsletterSection></NewsletterSection>
+    </Suspense>
   );
 }

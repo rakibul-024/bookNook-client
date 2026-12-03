@@ -22,8 +22,8 @@ const RegisterPage = () => {
   const handleRegister = async (e) => {
     e.preventDefault();
 
-    if (!name.trim() || !email.trim() || !photoUrl.trim()) {
-      toast.error("Please complete your name, email, and photo URL.");
+    if (!name.trim() || !email.trim()) {
+      toast.error("Please complete your name and email address.");
       return;
     }
 
@@ -32,14 +32,17 @@ const RegisterPage = () => {
       return;
     }
 
-    try {
-      const photo = new URL(photoUrl.trim());
-      if (!["http:", "https:"].includes(photo.protocol)) {
-        throw new Error("Invalid photo URL");
+    const cleanPhotoUrl = photoUrl.trim();
+    if (cleanPhotoUrl) {
+      try {
+        const photo = new URL(cleanPhotoUrl);
+        if (!["http:", "https:"].includes(photo.protocol)) {
+          throw new Error("Invalid photo URL");
+        }
+      } catch {
+        toast.error("Enter a valid photo URL.");
+        return;
       }
-    } catch {
-      toast.error("Enter a valid photo URL.");
-      return;
     }
 
     if (password.length < 6 || !/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
@@ -61,7 +64,7 @@ const RegisterPage = () => {
         email,
         password,
         name,
-        image: photoUrl.trim(),
+        image: cleanPhotoUrl || undefined,
         callbackURL: "/login",
       });
 
@@ -157,7 +160,6 @@ const RegisterPage = () => {
             <input
               id="photoUrl"
               type="url"
-              required
               value={photoUrl}
               onChange={(e) => setPhotoUrl(e.target.value)}
               placeholder="https://example.com/photo.jpg"

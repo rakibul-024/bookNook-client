@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Upload, Link2, X, Loader2 } from "lucide-react";
+import { Link2, X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -44,6 +44,15 @@ const LANGUAGES = [
   "Others",
 ];
 
+const getHttpImageUrl = (value) => {
+  try {
+    const url = new URL(value.trim());
+    return ["http:", "https:"].includes(url.protocol) ? url.href : null;
+  } catch {
+    return null;
+  }
+};
+
 const AddBookPage = () => {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
@@ -61,13 +70,8 @@ const AddBookPage = () => {
 
   const [totalCopies, setTotalCopies] = useState(1);
   const [description, setDescription] = useState("");
-
-  // Cover image states (supports both File Upload and Direct URL)
-  const [coverMode, setCoverMode] = useState("upload"); // "upload" | "url"
-  const [coverFile, setCoverFile] = useState(null);
-  const [coverPreview, setCoverPreview] = useState(null);
   const [imageUrlInput, setImageUrlInput] = useState("");
-  const [isDragging, setIsDragging] = useState(false);
+  const imagePreviewUrl = getHttpImageUrl(imageUrlInput);
 
   const [loading, setLoading] = useState(false);
 
@@ -84,32 +88,6 @@ const AddBookPage = () => {
 
   const cleanSelectTriggerClass =
     "h-10 w-full border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] text-[#0F172A] dark:text-[#E9F1ED] shadow-none focus:outline-none focus:border-slate-400 focus:ring-0 focus-visible:border-slate-400 focus-visible:ring-0";
-
-  const handleFileSelect = (file) => {
-    if (!file) return;
-    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
-      toast.error("Please upload a valid PNG, JPG, or WEBP image.");
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      toast.error("Image size must be less than 5 MB.");
-      return;
-    }
-    setCoverFile(file);
-    setCoverPreview(URL.createObjectURL(file));
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    setIsDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    handleFileSelect(file);
-  };
-
-  const removeCover = () => {
-    setCoverFile(null);
-    setCoverPreview(null);
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -135,64 +113,21 @@ const AddBookPage = () => {
       return;
     }
 
-    if (coverMode === "upload" && !coverFile) {
-      toast.error("Please upload a book cover image.");
-      return;
-    }
-
-    if (coverMode === "url" && !imageUrlInput.trim()) {
+    if (!imagePreviewUrl) {
       toast.error("Please provide a valid book cover image URL.");
       return;
-    }
-
-    if (coverMode === "url") {
-      try {
-        const imageUrl = new URL(imageUrlInput.trim());
-        if (!["http:", "https:"].includes(imageUrl.protocol)) {
-          throw new Error("Invalid image URL");
-        }
-      } catch {
-        toast.error("Please provide a valid book cover image URL.");
-        return;
-      }
     }
 
     setLoading(true);
 
     try {
-      let finalImageUrl = "";
-
-      if (coverMode === "upload") {
-        const formData = new FormData();
-        formData.append("image", coverFile);
-
-        const imgbbRes = await fetch(
-          `https://api.imgbb.com/1/upload?key=${process.env.NEXT_PUBLIC_IMGBB_API_KEY}`,
-          {
-            method: "POST",
-            body: formData,
-          }
-        );
-        const imgbbData = await imgbbRes.json();
-
-        if (!imgbbData.success) {
-          throw new Error(
-            "Image upload failed. Please check your ImgBB API key."
-          );
-        }
-
-        finalImageUrl = imgbbData.data.display_url;
-      } else {
-        finalImageUrl = imageUrlInput.trim();
-      }
-
       const newBook = {
         title: title.trim(),
         author: author.trim(),
         category: finalCategory,
         language: finalLanguage,
         totalCopies: Number(totalCopies) || 1,
-        image: finalImageUrl,
+        image: imageUrlInput.trim(),
         description: description.trim(),
         userName: currentUser.name,
         userEmail: currentUser.email,
@@ -364,138 +299,60 @@ const AddBookPage = () => {
                 </div>
               </div>
 
-              {/* Row 4: Book Cover (Upload OR Direct Image Link) */}
-              <div className="space-y-2">
+              <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Label className="text-[#0F172A] dark:text-[#E9F1ED]">
-                    Book cover <span className="text-rose-500 dark:text-rose-400">*</span>
+                  <Label
+                    htmlFor="bookCoverUrl"
+                    className="text-[#0F172A] dark:text-[#E9F1ED]"
+                  >
+                    Book cover image link{" "}
+                    <span className="text-rose-500 dark:text-rose-400">*</span>
                   </Label>
-
-                  <div className="inline-flex rounded-lg border border-slate-200 dark:border-[#253831] bg-slate-100/80 dark:bg-[#17261F]/80 p-0.5 text-xs">
-                    <button
-                      type="button"
-                      onClick={() => setCoverMode("upload")}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors ${
-                        coverMode === "upload"
-                          ? "bg-white dark:bg-[#13211C] text-[#0F172A] dark:text-[#E9F1ED] shadow-2xs"
-                          : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100"
-                      }`}
-                    >
-                      <Upload className="h-3.5 w-3.5" />
-                      Upload Image
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCoverMode("url")}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-medium transition-colors ${
-                        coverMode === "url"
-                          ? "bg-white dark:bg-[#13211C] text-[#0F172A] dark:text-[#E9F1ED] shadow-2xs"
-                          : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100"
-                      }`}
-                    >
-                      <Link2 className="h-3.5 w-3.5" />
-                      Image Link
-                    </button>
-                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e6f3ee] px-2.5 py-1 text-[11px] font-semibold text-[#067655] dark:bg-[#1E3A2E] dark:text-[#34D399]">
+                    <Link2 className="h-3.5 w-3.5" />
+                    Image URL
+                  </span>
                 </div>
-
-                {coverMode === "upload" ? (
-                  !coverPreview ? (
-                    <label
-                      onDragOver={(e) => {
-                        e.preventDefault();
-                        setIsDragging(true);
-                      }}
-                      onDragLeave={() => setIsDragging(false)}
-                      onDrop={handleDrop}
-                      className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-6 py-9 text-center transition-colors ${
-                        isDragging
-                          ? "border-[#047857] bg-emerald-50/70 dark:bg-emerald-950/70"
-                          : "border-slate-300 dark:border-[#33463D] bg-[#F8FAFC] dark:bg-[#0B1412] hover:border-[#047857] hover:bg-emerald-50/40 dark:hover:bg-emerald-950/70"
-                      }`}
-                    >
-                      <Upload className="h-6 w-6 text-[#047857] dark:text-[#34D399]" />
-                      <span className="mt-2.5 text-sm font-semibold text-[#047857] dark:text-[#34D399]">
-                        Click to upload or drag and drop
-                      </span>
-                      <span className="mt-1 text-xs text-slate-400">
-                        PNG, JPG or WEBP · Maximum 5 MB · 2:3 cover recommended
-                      </span>
-                      <input
-                        type="file"
-                        accept="image/png,image/jpeg,image/webp"
-                        onChange={(e) => handleFileSelect(e.target.files?.[0])}
-                        className="hidden"
+                <p className="text-xs text-slate-500 dark:text-slate-400">
+                  Paste a direct, publicly accessible link to the book cover.
+                </p>
+                <Input
+                  id="bookCoverUrl"
+                  type="url"
+                  required
+                  value={imageUrlInput}
+                  onChange={(e) => setImageUrlInput(e.target.value)}
+                  placeholder="https://example.com/book-cover.jpg"
+                  className={cleanInputClass}
+                />
+                {imagePreviewUrl && (
+                  <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-[#F8FAFC] p-3 dark:border-[#253831] dark:bg-[#0B1412]">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <img
+                        src={imagePreviewUrl}
+                        alt="Book cover preview"
+                        className="h-20 w-14 shrink-0 rounded-md border border-slate-200 bg-white object-cover dark:border-[#253831] dark:bg-[#13211C]"
+                        onError={(e) => {
+                          e.currentTarget.style.display = "none";
+                        }}
+                        onLoad={(e) => {
+                          e.currentTarget.style.display = "block";
+                        }}
                       />
-                    </label>
-                  ) : (
-                    <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#253831] bg-[#F8FAFC] dark:bg-[#0B1412] p-3.5">
-                      <div className="flex items-center gap-4">
-                        <img
-                          src={coverPreview}
-                          alt="Book cover preview"
-                          className="h-20 w-14 rounded-md object-cover shadow-xs"
-                        />
-                        <div>
-                          <p className="line-clamp-1 text-sm font-medium text-[#0F172A] dark:text-[#E9F1ED]">
-                            {coverFile?.name}
-                          </p>
-                          <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
-                            {(coverFile?.size / (1024 * 1024)).toFixed(2)} MB
-                          </p>
-                        </div>
-                      </div>
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        onClick={removeCover}
-                        aria-label="Remove cover image"
-                        className="text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/70 hover:text-rose-600 dark:hover:text-rose-400"
-                      >
-                        <X className="h-5 w-5" />
-                      </Button>
+                      <p className="line-clamp-2 min-w-0 break-all text-xs text-slate-500 dark:text-slate-400">
+                        {imageUrlInput.trim()}
+                      </p>
                     </div>
-                  )
-                ) : (
-                  <div className="space-y-3">
-                    <Input
-                      type="url"
-                      value={imageUrlInput}
-                      onChange={(e) => setImageUrlInput(e.target.value)}
-                      placeholder="https://example.com/book-cover.jpg"
-                      className={cleanInputClass}
-                    />
-                    {imageUrlInput.trim() && (
-                      <div className="flex items-center justify-between rounded-xl border border-slate-200 dark:border-[#253831] bg-[#F8FAFC] dark:bg-[#0B1412] p-3">
-                        <div className="flex items-center gap-3.5">
-                          <img
-                            src={imageUrlInput.trim()}
-                            alt="Cover link preview"
-                            className="h-20 w-14 rounded-md border border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] object-cover"
-                            onError={(e) => {
-                              e.currentTarget.style.display = "none";
-                            }}
-                            onLoad={(e) => {
-                              e.currentTarget.style.display = "block";
-                            }}
-                          />
-                          <p className="line-clamp-1 max-w-md text-xs text-slate-500 dark:text-slate-400">
-                            {imageUrlInput.trim()}
-                          </p>
-                        </div>
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => setImageUrlInput("")}
-                          aria-label="Clear image link"
-                          className="text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/70 hover:text-rose-600 dark:hover:text-rose-400"
-                        >
-                          <X className="h-4 w-4" />
-                        </Button>
-                      </div>
-                    )}
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => setImageUrlInput("")}
+                      aria-label="Clear image link"
+                      className="ml-2 shrink-0 text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/70 dark:hover:text-rose-400"
+                    >
+                      <X className="h-4 w-4" />
+                    </Button>
                   </div>
                 )}
               </div>
