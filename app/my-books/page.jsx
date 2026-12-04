@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { getApiError, privateApiFetch } from "@/lib/api-client";
+import { getBookImageUrl } from "@/lib/book-image";
 import LoadingSpinner from "@/components/LoadingSpinner";
 
 export default function MyBooksPage() {
@@ -181,10 +182,7 @@ export default function MyBooksPage() {
                       className="h-24 w-16 shrink-0 overflow-hidden rounded-md bg-slate-100 dark:bg-[#17261F] shadow-xs"
                     >
                       <img
-                        src={
-                          book.image ||
-                          "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400"
-                        }
+                        src={getBookImageUrl(book)}
                         alt={title}
                         className="h-full w-full object-cover"
                       />
@@ -223,6 +221,7 @@ export default function MyBooksPage() {
                         setEditingBook({
                           ...book,
                           title,
+                        image: book.image || book.imageUrl || "",
                           totalCopies,
                           availableCopies,
                         })

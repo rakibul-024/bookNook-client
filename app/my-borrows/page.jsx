@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { authClient } from "@/lib/auth-client";
 import { getApiError, privateApiFetch } from "@/lib/api-client";
+import { getBookImageUrl } from "@/lib/book-image";
 
 function getDueStatus(returnDate) {
   if (!returnDate) return null;
@@ -217,10 +218,7 @@ export default function MyBorrowsPage() {
                             className="h-16 w-12 shrink-0 overflow-hidden rounded bg-slate-100 dark:bg-[#17261F]"
                           >
                             <img
-                              src={
-                                item.bookImage ||
-                                "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400"
-                              }
+                              src={getBookImageUrl({ image: item.bookImage })}
                               alt={item.bookTitle}
                               className="h-full w-full object-cover"
                             />

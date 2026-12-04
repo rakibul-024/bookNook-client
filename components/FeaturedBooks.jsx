@@ -9,6 +9,7 @@ import {
   CarouselItem,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
+import { getBookImageUrl } from "@/lib/book-image";
 
 export default function FeaturedBooks({ books = [] }) {
   const [api, setApi] = useState(null);
@@ -118,10 +119,7 @@ export default function FeaturedBooks({ books = [] }) {
                         className="h-48 w-32 overflow-hidden rounded-[4px] bg-white shadow-[0_12px_26px_-6px_rgba(11,41,35,0.24)] ring-1 ring-black/10 transition-transform duration-300 group-hover:scale-[1.04] dark:bg-[#101D18] dark:shadow-[0_16px_32px_-8px_rgba(0,0,0,0.65)] dark:ring-white/10"
                       >
                         <img
-                          src={
-                            book.image ||
-                            "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600"
-                          }
+                          src={getBookImageUrl(book)}
                           alt={title}
                           className="h-full w-full object-cover"
                         />

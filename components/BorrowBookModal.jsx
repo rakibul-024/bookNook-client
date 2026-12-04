@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authClient } from "@/lib/auth-client";
 import { getApiError, privateApiFetch } from "@/lib/api-client";
+import { getBookImageUrl } from "@/lib/book-image";
 
 export default function BorrowBookModal({ book, availableCopies }) {
   const router = useRouter();
@@ -62,7 +63,7 @@ export default function BorrowBookModal({ book, availableCopies }) {
         body: JSON.stringify({
           bookId: book._id,
           bookTitle: title,
-          bookImage: book.image,
+          bookImage: getBookImageUrl(book),
           author: book.author,
           category: book.category,
           borrowerName: currentUser.name,

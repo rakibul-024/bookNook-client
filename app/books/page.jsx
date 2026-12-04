@@ -5,6 +5,7 @@ import { BookOpen, ArrowLeft, ArrowRight, Search, ChevronDown } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { getApiEndpoint } from "@/lib/api-url";
+import { getBookImageUrl } from "@/lib/book-image";
 
 const ITEMS_PER_PAGE = 9;
 
@@ -183,10 +184,7 @@ async function BooksList({ searchParams }) {
                       className="h-48 w-32 overflow-hidden rounded-[4px] bg-white dark:bg-[#13211C] shadow-[0_10px_24px_-6px_rgba(11,41,35,0.22)] transition-transform duration-300 group-hover:scale-[1.03]"
                     >
                       <img
-                        src={
-                          book.image ||
-                          "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600"
-                        }
+                        src={getBookImageUrl(book)}
                         alt={title}
                         className="h-full w-full object-cover"
                       />

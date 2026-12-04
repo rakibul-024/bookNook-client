@@ -5,6 +5,7 @@ import { getTokenFromServer } from "@/lib/get-token-server";
 import BorrowBookModal from "@/components/BorrowBookModal";
 import LoadingSpinner from "@/components/LoadingSpinner";
 import { getApiEndpoint } from "@/lib/api-url";
+import { getBookImageUrl } from "@/lib/book-image";
 
 async function BookDetailsContent({ params }) {
   const { id } = await params;
@@ -68,10 +69,7 @@ async function BookDetailsContent({ params }) {
           <div className="flex flex-col items-center justify-center rounded-2xl bg-[#0B2923]/[0.06] dark:bg-[#2C5646]/[0.06] px-8 py-12">
             <div className="h-72 w-48 overflow-hidden rounded-md bg-white dark:bg-[#13211C] shadow-[0_18px_36px_-10px_rgba(11,41,35,0.28)] sm:h-80 sm:w-52">
               <img
-                src={
-                  book.image ||
-                  "https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600"
-                }
+                src={getBookImageUrl(book)}
                 alt={title}
                 className="h-full w-full object-cover"
               />
