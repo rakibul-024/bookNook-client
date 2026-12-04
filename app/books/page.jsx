@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import Link from "next/link";
+import { connection } from "next/server";
 import { BookOpen, ArrowLeft, ArrowRight, Search, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LoadingSpinner from "@/components/LoadingSpinner";
@@ -11,7 +12,19 @@ export const metadata = {
   title: "All Books",
 };
 
+function buildBooksUrl({ page, search, category }) {
+  const params = new URLSearchParams();
+  if (page > 1) params.set("page", String(page));
+  if (search) params.set("search", search);
+  if (category && category !== "all") params.set("category", category);
+  const query = params.toString();
+  return query ? `/books?${query}` : "/books";
+}
+
 async function BooksList({ searchParams }) {
+  // Explicitly opt into dynamic request time before uncached fetch
+  await connection();
+
   const params = await searchParams;
   const currentPage = Math.max(1, Number(params?.page) || 1);
   const searchQuery = (params?.search || "").trim();
@@ -98,11 +111,21 @@ async function BooksList({ searchParams }) {
       {/* Subtle Results Meta */}
       <div className="mt-5 mb-6 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
         <p>
-          Showing <span className="font-medium text-[#0F172A] dark:text-[#E9F1ED]">{visibleBooks.length}</span> of{" "}
-          <span className="font-medium text-[#0F172A] dark:text-[#E9F1ED]">{filteredBooks.length}</span> books
+          Showing{" "}
+          <span className="font-medium text-[#0F172A] dark:text-[#E9F1ED]">
+            {visibleBooks.length}
+          </span>{" "}
+          of{" "}
+          <span className="font-medium text-[#0F172A] dark:text-[#E9F1ED]">
+            {filteredBooks.length}
+          </span>{" "}
+          books
         </p>
         {(searchQuery || selectedCategory !== "all") && (
-          <Link href="/books" className="font-medium text-[#047857] dark:text-[#34D399] hover:underline">
+          <Link
+            href="/books"
+            className="font-medium text-[#047857] dark:text-[#34D399] hover:underline"
+          >
             Clear filters
           </Link>
         )}
@@ -203,7 +226,11 @@ async function BooksList({ searchParams }) {
             <div className="mt-12 flex items-center justify-center gap-2">
               {safePage > 1 ? (
                 <Link
-                  href={`/books?page=${safePage - 1}&search=${searchQuery}&category=${selectedCategory}`}
+                  href={buildBooksUrl({
+                    page: safePage - 1,
+                    search: searchQuery,
+                    category: selectedCategory,
+                  })}
                   className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] px-3.5 text-xs font-medium text-[#0F172A] dark:text-[#E9F1ED] hover:bg-slate-50 dark:hover:bg-[#17261F]"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
@@ -220,7 +247,11 @@ async function BooksList({ searchParams }) {
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((num) => (
                   <Link
                     key={num}
-                    href={`/books?page=${num}&search=${searchQuery}&category=${selectedCategory}`}
+                    href={buildBooksUrl({
+                      page: num,
+                      search: searchQuery,
+                      category: selectedCategory,
+                    })}
                     className={`flex h-9 w-9 items-center justify-center rounded-xl text-xs font-semibold transition-colors ${
                       safePage === num
                         ? "bg-[#047857] text-white"
@@ -234,7 +265,11 @@ async function BooksList({ searchParams }) {
 
               {safePage < totalPages ? (
                 <Link
-                  href={`/books?page=${safePage + 1}&search=${searchQuery}&category=${selectedCategory}`}
+                  href={buildBooksUrl({
+                    page: safePage + 1,
+                    search: searchQuery,
+                    category: selectedCategory,
+                  })}
                   className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-slate-200 dark:border-[#253831] bg-white dark:bg-[#13211C] px-3.5 text-xs font-medium text-[#0F172A] dark:text-[#E9F1ED] hover:bg-slate-50 dark:hover:bg-[#17261F]"
                 >
                   Next
@@ -272,11 +307,7 @@ export default function AllBooksPage({ searchParams }) {
         </div>
 
         {/* Suspense boundary for uncached fetch & searchParams */}
-        <Suspense
-          fallback={
-            <LoadingSpinner label="Loading books..." />
-          }
-        >
+        <Suspense fallback={<LoadingSpinner label="Loading books..." />}>
           <BooksList searchParams={searchParams} />
         </Suspense>
       </div>
